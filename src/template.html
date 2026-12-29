@@ -286,7 +286,7 @@ body.zen>header,body.zen footer,body.zen main>section:not(#v-zen){display:none!i
 .zq select,.zm select{display:block;width:100%;font:inherit;font-size:18px;margin-top:14px;padding:12px;border-radius:12px;border:1.5px solid var(--line);background:var(--chip);color:var(--ink);min-height:52px}
 .zpick{display:flex;gap:14px;justify-content:center}.zn{width:84px;height:84px;border-radius:50%;border:2px solid var(--line);background:var(--chip);color:var(--ink);font:700 30px Inter,sans-serif}.zn[aria-pressed=true]{background:var(--on);color:var(--onInk);border-color:var(--on)}
 .zopts{display:grid;gap:12px}.zo{display:flex;flex-direction:column;gap:2px;text-align:left;border:2px solid var(--line);background:var(--chip);color:var(--ink);border-radius:14px;padding:16px;font:inherit}.zo b{font-size:19px}.zo span{color:var(--mute)}.zo[aria-pressed=true]{border-color:var(--on);box-shadow:inset 0 0 0 1px var(--on)}
-.zcard{display:flex;flex-direction:column;gap:10px;flex:1;justify-content:center}.zcard h2{font-size:clamp(26px,7vw,34px);margin:0;line-height:1.15}.zw{color:var(--mute);margin:0;font-size:15px}
+.zcard{display:flex;flex-direction:column;gap:10px;flex:1;justify-content:center}.zch{align-self:flex-start;margin-top:8px}.zcard h2{font-size:clamp(26px,7vw,34px);margin:0;line-height:1.15}.zw{color:var(--mute);margin:0;font-size:15px}
 .zlink{align-self:flex-start;border:0;background:none;color:var(--on);text-decoration:underline;padding:0;font:inherit;font-size:15px;min-height:36px}
 .zseen{align-self:flex-start}
 .zrow{display:flex;align-items:center;gap:6px}.zar{flex:none;width:40px;height:64px;border:0;border-radius:10px;background:var(--panel);color:var(--ink);font-size:28px}.zar:disabled{opacity:.25}
@@ -1970,7 +1970,7 @@ function social(k,full){
 }
 function visitHTML(v,full){
  const n=v.l.length,sh=full?v.l:v.l.slice(-4);
- return `<header><b>${esc(v.p.pseudo)}</b>${v.p.id===UID?' <span class="got">vous</span>':''}<span>${esc([v.z?'Flânerie':'',v.m||'Sans lieu',fdate(v.d)].filter(Boolean).join(' · '))}</span></header><div class="vtg">${sh.map(x=>`<button class="vph" data-soc="${esc(`p:${v.p.id}:${x.i}`)}" aria-label="${esc((x.f||[]).map(i=>BY0[i]?.nom).filter(Boolean).slice(0,2).join(', ')||'Photo')}">${okSrc(x.u)?`<img src="${esc(x.u)}" alt="" loading="lazy">`:'<div class="ph"></div>'}${full&&x.q?`<span>${esc(x.q)}</span>`:''}</button>`).join('')}</div>${v.fl&&v.fl.t?`<p class="flq">« ${esc(v.fl.t)} »</p>`:''}<p class="vsum">${v.fl?`${+v.fl.u||0}/${+v.fl.n||0} missions · `:''}${n} photo${n>1?'s':''}${v.n.length?` · ${v.n.length} nouvelle${v.n.length>1?'s':''} fiche${v.n.length>1?'s':''}`:''}${v.b.length?` · ${v.b.length} badge${v.b.length>1?'s':''}`:''}</p>${full&&v.n.length?`<div class="chips">${fchips(v.n)}</div>`:''}${!v.b.length?'':full?`<div class="gbs">${v.b.map(bdg).join('')}</div>`:`<div class="mds">${v.b.slice(0,8).map(b=>{const x=BADGES.find(y=>y.id===b.i);return x?`<span title="${esc(x.n)}">${medal(x.k,true,+b.l||0)}</span>`:''}).join('')}</div>`}${full&&v.z&&v.p.id!==UID&&(VBY[vkey(v.m)]||isCity(vkey(v.m)))?`<p><button class="btn alt" data-zven="${esc(vkey(v.m))}">Faire cette flânerie</button></p>`:''}${social(v.k,full)}`;
+ return `<header><b>${esc(v.p.pseudo)}</b>${v.p.id===UID?' <span class="got">vous</span>':''}<span>${esc([v.z?'Flânerie':'',v.m||'Sans lieu',fdate(v.d)].filter(Boolean).join(' · '))}</span></header><div class="vtg">${sh.map(x=>`<button class="vph" data-soc="${esc(`p:${v.p.id}:${x.i}`)}" aria-label="${esc((x.f||[]).map(i=>BY0[i]?.nom).filter(Boolean).slice(0,2).join(', ')||'Photo')}">${okSrc(x.u)?`<img src="${esc(x.u)}" alt="" loading="lazy">`:'<div class="ph"></div>'}${full&&x.q?`<span>${esc(x.q)}</span>`:''}</button>`).join('')}</div>${v.fl&&v.fl.t?`<p class="flq">« ${esc(v.fl.t)} »</p>`:''}<p class="vsum">${v.fl?`${+v.fl.u||0}/${+v.fl.n||0} missions · `:''}${n} photo${n>1?'s':''}${v.n.length?` · ${v.n.length} nouvelle${v.n.length>1?'s':''} fiche${v.n.length>1?'s':''}`:''}${v.b.length?` · ${v.b.length} badge${v.b.length>1?'s':''}`:''}</p>${full&&v.n.length?`<div class="chips">${fchips(v.n)}</div>`:''}${!v.b.length?'':full?`<div class="gbs">${v.b.map(bdg).join('')}</div>`:`<div class="mds">${v.b.slice(0,8).map(b=>{const x=BADGES.find(y=>y.id===b.i);return x?`<span title="${esc(x.n)}">${medal(x.k,true,+b.l||0)}</span>`:''}).join('')}</div>`}${full&&v.z&&v.p.id!==UID&&(VBY[vkey(v.m)]||isCity(vkey(v.m)))?`<p><button class="btn alt" data-zven="${esc(vkey(v.m))}" data-zms="${esc([...new Set(v.l.map(x=>x.q).filter(Boolean))].join('|'))}">Faire cette flânerie</button></p>`:''}${social(v.k,full)}`;
 }
 function openSoc(k){
  const [t,u,i]=k.split(':'),V=visits();cdArm=null;CAP=null;PHO=null;
@@ -2137,105 +2137,163 @@ const ZM_FEEL=[
  {s:'Pas aimé',t:'Une œuvre que je n’aime pas',k:'r',h:'Cherchez ce qui vous dérange : la forme, le sujet, l’idée ?'},
  {s:'Sourire',t:'Une œuvre qui me fait sourire',k:'r',h:'De l’humour, de l’absurde, de la tendresse.'},
  {s:'À emporter',t:'Celle que j’emporterais chez moi',k:'r',h:'Une seule. Où la mettriez-vous ?'}];
-const ZMIS={
- _v:[
-  {"s": "Une église", "t": "Une façade d’église", "k": "s", "h": "Quel saint au-dessus de la porte ?"},
-  {"s": "Un arc", "t": "Un arc, rond ou brisé", "k": "s", "id": "ar_arcs", "h": "Porte, arcade, pont, aqueduc."},
-  {"s": "Un motif", "t": "Un motif répété", "k": "s", "h": "Carreaux, pavés, volets, ferronneries."},
-  {"s": "L’intruse", "t": "Une fenêtre différente des autres", "k": "s", "h": "Plus grande, plus haute, bouchée, décorée."},
-  {"s": "Un visage", "t": "Un visage sculpté ou peint", "k": "s", "h": "Au-dessus d’une porte, sous un balcon, sur un mur."},
-  {"s": "Un blason", "t": "Un blason ou un emblème", "k": "s", "h": "Sur une porte, une fontaine, une tombe."},
-  {"s": "Des mots", "t": "Une plaque ou une vieille enseigne", "k": "s", "h": "Que dit-elle du lieu ?"},
-  {"s": "De l’eau", "t": "Une fontaine, un puits ou un lavoir", "k": "s", "h": "Cherchez une date ou un blason dessus."},
-  {"s": "Ancien et neuf", "t": "Deux époques dans la même photo", "k": "s", "h": "Un mur repris, une vitrine sous une voûte."},
-  {"s": "Dans la rue", "t": "Une œuvre dans la rue", "k": "s", "h": "Statue, fresque, monument, graffiti."},
-  {"s": "Un mur coloré", "t": "Un mur de couleur", "k": "s", "h": "Crépi, soubassement, faïence."},
-  {"s": "De haut", "t": "La ville vue d’en haut ou de loin", "k": "s", "h": "Rempart, clocher, parvis."}],
- '@Évora':[
-  {"s": "Romain", "t": "Une trace des Romains", "k": "s", "id": "an_corinthien", "h": "Colonnes de granit, chapiteaux de marbre, thermes."},
-  {"s": "Azulejo", "t": "Une scène racontée en azulejos", "k": "s", "id": "ar_azulejo", "h": "Trouvez le sujet, puis la signature."},
-  {"s": "Un cordage", "t": "Un cordage ou une torsade de pierre", "k": "s", "id": "ar_manuelin", "h": "Autour d’un portail ou d’une fenêtre."},
-  {"s": "Un géant", "t": "Un géant sculpté", "k": "s", "id": "ar_cariatide", "h": "Levez la tête devant l’église da Graça."},
-  {"s": "Des os", "t": "Un crâne ou des os", "k": "s", "id": "ossuaire", "h": "En vrai, sculptés ou peints."},
-  {"s": "Une église", "t": "Une façade d’église", "k": "s", "h": "Quel saint au-dessus de la porte ?"},
-  {"s": "Un arc", "t": "Un arc habité ou bouché", "k": "s", "id": "ar_arcs", "h": "Rua do Cano, des maisons tiennent sous l’aqueduc."},
-  {"s": "Un blason", "t": "Un blason ou un emblème", "k": "s", "h": "Sur une porte, une fontaine, une tombe."},
-  {"s": "De l’eau", "t": "Une fontaine, un puits ou un lavoir", "k": "s", "h": "Cherchez une date ou un blason dessus."},
-  {"s": "Ancien et neuf", "t": "Deux époques dans la même photo", "k": "s", "h": "Un mur repris, une vitrine sous une voûte."},
-  {"s": "Un mur coloré", "t": "Une bande de couleur sur un mur blanc", "k": "s", "h": "Jaune, bleue, grise : en bas, ou autour des portes."},
-  {"s": "De haut", "t": "La ville vue d’en haut ou de loin", "k": "s", "h": "Rempart, clocher, parvis."}],
- _e:[
-  {s:'Un saint',t:'Un saint que je reconnais à son objet',k:'s',h:'Clé, roue, épée, lion : l’objet donne le nom.'},
-  {s:'Une Marie',t:'Une image de Marie',k:'s',id:'marie',h:'Avec l’Enfant, en deuil, couronnée… laquelle ?'},
-  {s:'La lumière',t:'Un effet de lumière',k:'s',h:'Un vitrail, une ombre, un reflet sur la pierre.'},
-  {s:'En hauteur',t:'Quelque chose tout en haut',k:'s',h:'Voûte, clé, chapiteau : levez la tête.'},
-  {s:'Un arc',t:'Un arc, rond ou brisé',k:'s',id:'ar_arcs',h:'Rond : plutôt roman ou classique. Brisé : plutôt gothique.'},
-  {s:'Une trace',t:'Une trace de quelqu’un',k:'s',h:'Un nom, un blason, un ex-voto, une tombe.'},
-  {s:'Un métal',t:'Un objet en métal précieux',k:'s',id:'d_orfevrerie',h:'Calice, croix, lampe, reliquaire.'},
-  {s:'Un animal',t:'Un animal sculpté ou peint',k:'s',h:'Lion, agneau, colombe, dragon : il désigne souvent quelqu’un.'},
-  {s:'Des mots',t:'Une inscription',k:'s',h:'Sur une dalle, un cadre, un vitrail, une cloche.'},
-  {s:'Un bleu',t:'Un bleu de vitrail ou de manteau',k:'s',id:'vitrail',h:'Comparez-le à celui d’à côté.'},
-  {s:'Du bois',t:'Du bois sculpté',k:'s',h:'Stalles, chaire, confessionnal, retable.'},
-  {s:'Deux époques',t:'Deux époques côte à côte',k:'s',h:'Un arc bouché, un mur repris, un autel plus récent que la voûte.'}],
- _b:[
-  {s:'Un matériau',t:'Un matériau vu de près',k:'s',h:'Brique, pierre, verre, métal, béton.'},
-  {s:'Une courbe',t:'Une courbe',k:'s',h:'Un arc, un balcon, une façade.'},
-  {s:'Un visage',t:'Un visage sculpté ou peint',k:'s',h:'Au-dessus d’une porte, sous un balcon, sur un mur.'},
-  {s:'Une date',t:'Une date ou une signature',k:'s',h:'L’architecte signe parfois la façade.'},
-  {s:'Ancien et neuf',t:'De l’ancien à côté du neuf',k:'s',h:'Deux époques dans la même photo.'},
-  {s:'En hauteur',t:'Un détail tout en haut',k:'s',h:'Corniche, toit, girouette.'},
-  {s:'Le contour',t:'La silhouette entière',k:'s',h:'Reculez jusqu’à tout voir.'},
-  {s:'Un animal',t:'Un animal caché dans le décor',k:'s',h:'Lion, oiseau, chimère, poisson.'},
-  {s:'Des mots',t:'Des lettres sur un mur',k:'s',h:'Enseigne, devise, plaque, graffiti.'},
-  {s:'Un motif',t:'Un motif répété',k:'s',h:'Carreaux, fenêtres, briques, ferronneries.'},
-  {s:'L’intruse',t:'Une fenêtre différente des autres',k:'s',h:'Plus grande, plus haute, bouchée, décorée.'},
-  {s:'Une porte',t:'Une porte et son cadre',k:'s',h:'Arc, colonnes, heurtoir, date.'}],
- bellasartes:[
-  {s:'Abstraite',t:'Une œuvre abstraite',k:'s',id:'abstraction',h:'Rien de reconnaissable : formes, couleurs, matière.'},
-  {s:'Par une femme',t:'Une œuvre réalisée par une femme',k:'s',h:'Le cartel le dit. Combien en croisez-vous ?'},
-  {s:'Artiste basque',t:'Une œuvre d’un artiste basque',k:'s',h:'Zuloaga, Oteiza, Chillida… Le cartel indique le lieu de naissance.'},
-  {s:'Hors d’Europe',t:'Une œuvre d’un artiste né hors d’Europe',k:'s',h:'Le cartel l’indique.'},
-  {s:'Fond d’or',t:'Un fond d’or',k:'s',id:'artgothique',h:'L’or remplace le ciel. Cherchez les motifs gravés dedans.'},
-  {s:'Clair-obscur',t:'Un visage éclairé dans le noir',k:'s',id:'caravagisme',h:'D’où vient la lumière ?'},
-  {s:'Un regard',t:'Un portrait qui me suit des yeux',k:'s',id:'g_portrait',h:'Faites deux pas de côté pour vérifier.'},
-  {s:'Coups de pinceau',t:'Des coups de pinceau bien visibles',k:'s',id:'impressionnisme',h:'De près, des taches. À quelle distance l’image apparaît-elle ?'},
-  {s:'Matière',t:'Un matériau inattendu',k:'s',h:'Fer, albâtre, tissu, papier, objet récupéré…'},
-  {s:'À contourner',t:'Une sculpture dont on fait le tour',k:'s',id:'v_rondebosse',h:'Elle change quand vous bougez. Regardez aussi les vides.'},
-  {s:'Le bâtiment',t:'Un détail du bâtiment',k:'s',id:'ar_contemporain',h:'Une jonction entre l’ancien et le neuf, une lumière, un escalier.'},
-  {s:'Plus jeune',t:'Une œuvre plus jeune que moi',k:'s',h:'La date est sur le cartel.'}],
- guggenheim:[
-  {s:'Abstraite',t:'Une œuvre abstraite',k:'s',id:'abstraction',h:'Rien de reconnaissable : formes, couleurs, matière.'},
-  {s:'Par une femme',t:'Une œuvre réalisée par une femme',k:'s',h:'Le cartel le dit. Combien en croisez-vous ?'},
-  {s:'Hors Occident',t:'Une œuvre d’un artiste non occidental',k:'s',h:'Né hors d’Europe et d’Amérique du Nord : le cartel l’indique.'},
-  {s:'Matière',t:'Un matériau inattendu',k:'s',h:'Des fleurs, du brouillard, de la lumière, de l’acier rouillé…'},
-  {s:'À traverser',t:'Une œuvre à traverser ou à contourner',k:'s',h:'L’œuvre change quand vous bougez.'},
-  {s:'Le bâtiment',t:'Un détail du bâtiment',k:'s',id:'gehry',h:'Une courbe, une plaque de titane, un reflet.'},
-  {s:'Plus jeune',t:'Une œuvre plus jeune que moi',k:'s',h:'La date est sur le cartel.'},
-  {s:'Des mots',t:'Une œuvre avec des mots',k:'s',id:'conceptuel',h:'Peints, lumineux, imprimés, cousus.'},
-  {s:'Répétition',t:'Une image ou une forme répétée',k:'s',h:'Cherchez ce qui change d’une fois à l’autre.'},
-  {s:'Qui bouge',t:'Une œuvre qui bouge',k:'s',h:'Écran, eau, brouillard, moteur, air.'},
-  {s:'Plus grande',t:'Une œuvre plus grande que moi',k:'s',h:'Placez quelqu’un à côté pour l’échelle.'},
-  {s:'Sans cadre',t:'Une œuvre sans cadre ni socle',k:'s',id:'installation',h:'Posée au sol, pendue, collée au mur.'}],
- _:[
-  {s:'Abstraite',t:'Une œuvre abstraite',k:'s',id:'abstraction',h:'Rien de reconnaissable : formes, couleurs, matière.'},
-  {s:'Par une femme',t:'Une œuvre réalisée par une femme',k:'s',h:'Le cartel le dit. Combien en croisez-vous ?'},
-  {s:'Hors Occident',t:'Une œuvre d’un artiste non occidental',k:'s',h:'Né hors d’Europe et d’Amérique du Nord : le cartel l’indique.'},
-  {s:'Matière',t:'Un matériau inattendu',k:'s',h:'Ni toile, ni marbre, ni bronze.'},
-  {s:'Un détail',t:'Un détail minuscule',k:'s',h:'Une main, un objet au bord, une coulure.'},
-  {s:'Le lieu',t:'Un détail du lieu lui-même',k:'s',h:'Une voûte, une fenêtre, un sol, une lumière.'},
-  {s:'Une technique',t:'Une technique que je sais nommer',k:'s',h:'Huile, fresque, bronze, vidéo… La fiche Méthode aide.'},
-  {s:'Un regard',t:'Un portrait qui regarde le visiteur',k:'s',id:'g_portrait',h:'Faites deux pas de côté : vous suit-il ?'},
-  {s:'Un animal',t:'Un animal',k:'s',h:'Au premier plan ou caché dans un coin.'},
-  {s:'Une signature',t:'Une signature ou une date sur l’œuvre',k:'s',h:'En bas, au dos d’un socle, sur un objet peint.'},
-  {s:'La lumière',t:'Une lumière dont on voit la source',k:'s',h:'Fenêtre, bougie, soleil, lampe.'},
-  {s:'Des mains',t:'Des mains qui disent quelque chose',k:'s',h:'Elles montrent, prient, tiennent, cachent.'}]
+/* Réserves de missions : 12 sont tirées à chaque flânerie. g : groupe ; v : seulement pour une ville entière */
+const ZPOOL={
+ rue:[
+  {"s": "Un arc", "t": "Un arc, rond ou brisé", "k": "s", "h": "Porte, arcade, pont, aqueduc.", "g": 0, "id": "ar_arcs"},
+  {"s": "L’intruse", "t": "Une fenêtre différente des autres", "k": "s", "h": "Plus grande, plus haute, bouchée, décorée.", "g": 0},
+  {"s": "Une porte", "t": "Une porte et son cadre", "k": "s", "h": "Arc, colonnes, heurtoir, date.", "g": 0},
+  {"s": "Un balcon", "t": "Un balcon ouvragé", "k": "s", "h": "Fer, pierre ou bois. Qu’est-ce qui le soutient ?", "g": 0, "id": "ar_balcon"},
+  {"s": "Une colonne", "t": "Une colonne et son chapiteau", "k": "s", "h": "Feuilles, volutes, ou rien du tout ?", "g": 0},
+  {"s": "Une courbe", "t": "Une courbe", "k": "s", "h": "Un toit, un escalier, une façade.", "g": 0},
+  {"s": "Le contour", "t": "Un bâtiment en entier", "k": "s", "h": "Reculez jusqu’à tout voir. Est-il symétrique ?", "g": 0},
+  {"s": "Tout en haut", "t": "Un détail tout en haut", "k": "s", "h": "Corniche, girouette, cheminée, statue.", "g": 0},
+  {"s": "Un clocher", "t": "Un clocher ou une tour", "k": "s", "h": "Carré, rond, pointu, à bulbe ?", "g": 0, "id": "clocher"},
+  {"s": "De haut", "t": "La ville vue d’en haut ou de loin", "k": "s", "h": "Rempart, belvédère, pont, parvis.", "g": 0, "v": 1},
+  {"s": "Un visage", "t": "Un visage sculpté ou peint", "k": "s", "h": "Au-dessus d’une porte, sous un balcon, sur un mur.", "g": 1},
+  {"s": "Un porteur", "t": "Un personnage qui porte un balcon", "k": "s", "h": "Ou une façade, une colonne, une vasque.", "g": 1, "id": "ar_cariatide"},
+  {"s": "Un animal", "t": "Un animal dans le décor", "k": "s", "h": "Lion, oiseau, poisson, chimère.", "g": 1},
+  {"s": "Un saint", "t": "Un saint en façade", "k": "s", "h": "Quel objet tient-il ?", "g": 1},
+  {"s": "Un monstre", "t": "Une créature imaginaire", "k": "s", "h": "Dragon, sirène, masque, gargouille.", "g": 1},
+  {"s": "Du feuillage", "t": "Des plantes sculptées ou peintes", "k": "s", "h": "Feuilles, fruits, guirlandes.", "g": 1},
+  {"s": "Un enfant", "t": "Un ange ou un enfant", "k": "s", "h": "Ailé ou non ? Que tient-il ?", "g": 1},
+  {"s": "Un geste", "t": "Une statue qui fait un geste", "k": "s", "h": "Elle montre, bénit, menace, écrit.", "g": 1},
+  {"s": "Dans la rue", "t": "Une œuvre dans la rue", "k": "s", "h": "Statue, fresque, monument, graffiti.", "g": 1, "v": 1},
+  {"s": "Un blason", "t": "Un blason ou un emblème", "k": "s", "h": "Sur une porte, une fontaine, une tombe.", "g": 2},
+  {"s": "Une date", "t": "Une date gravée ou peinte", "k": "s", "h": "Construction, réparation, ou souvenir ?", "g": 2},
+  {"s": "Une enseigne", "t": "Une vieille enseigne", "k": "s", "h": "Peinte, en fer, en mosaïque, en néon.", "g": 2},
+  {"s": "Des mots", "t": "Une inscription à déchiffrer", "k": "s", "h": "Dans quelle langue ?", "g": 2},
+  {"s": "Une croix", "t": "Un symbole religieux", "k": "s", "h": "Croix, étoile, croissant, cœur, coquille.", "g": 2},
+  {"s": "Un métier", "t": "La trace d’un métier", "k": "s", "h": "Un outil, un produit, une vitrine ancienne.", "g": 2},
+  {"s": "Une couronne", "t": "Une couronne", "k": "s", "h": "Sur un blason, une statue, une grille. À qui est-elle ?", "g": 2},
+  {"s": "Une signature", "t": "Une signature d’artiste ou d’architecte", "k": "s", "h": "Au bas d’un mur, d’une statue, d’un panneau.", "g": 2},
+  {"s": "Un nom de rue", "t": "Un nom de rue qui raconte une histoire", "k": "s", "h": "Un métier, un personnage, un événement.", "g": 2, "v": 1},
+  {"s": "Un motif", "t": "Un motif répété", "k": "s", "h": "Carreaux, pavés, volets, briques.", "g": 3},
+  {"s": "Un mur coloré", "t": "Un mur de couleur", "k": "s", "h": "Crépi, peinture, faïence.", "g": 3},
+  {"s": "Un matériau", "t": "Un matériau vu de près", "k": "s", "h": "Brique, pierre, verre, béton.", "g": 3},
+  {"s": "Du fer", "t": "Une grille ou une ferronnerie", "k": "s", "h": "Le motif est-il symétrique ?", "g": 3},
+  {"s": "Des carreaux", "t": "De la céramique sur un mur", "k": "s", "h": "Un motif, ou une scène entière ?", "g": 3},
+  {"s": "Du bois", "t": "Du bois travaillé", "k": "s", "h": "Porte, volet, poutre, avant-toit.", "g": 3},
+  {"s": "Un reflet", "t": "Un bâtiment dans un reflet", "k": "s", "h": "Vitrine, flaque, bassin.", "g": 3},
+  {"s": "Une ombre", "t": "Une ombre qui dessine quelque chose", "k": "s", "h": "Grille, balcon, arbre, arcade.", "g": 3},
+  {"s": "Le sol", "t": "Un sol qui mérite le détour", "k": "s", "h": "Pavés, mosaïque, dalle, plaque de fonte.", "g": 3},
+  {"s": "Ancien et neuf", "t": "Deux époques dans la même photo", "k": "s", "h": "Un mur repris, une vitrine sous une voûte.", "g": 4},
+  {"s": "La plus vieille", "t": "La plus vieille pierre que je trouve", "k": "s", "h": "Comment le savez-vous ?", "g": 4},
+  {"s": "Le plus récent", "t": "Le bâtiment le plus récent", "k": "s", "h": "Imite-t-il ses voisins, ou pas du tout ?", "g": 4},
+  {"s": "Bouchée", "t": "Une porte ou une fenêtre bouchée", "k": "s", "h": "Son contour reste souvent visible.", "g": 4},
+  {"s": "Réemploi", "t": "Une pierre prise à un autre bâtiment", "k": "s", "h": "Une autre couleur, une taille ou un décor différents.", "g": 4},
+  {"s": "L’usure", "t": "Une trace d’usure", "k": "s", "h": "Marche creusée, main polie, pierre rongée.", "g": 4},
+  {"s": "Un hommage", "t": "Un hommage à quelqu’un", "k": "s", "h": "Plaque, buste, monument, tombe.", "g": 4},
+  {"s": "Reconverti", "t": "Un bâtiment qui a changé d’usage", "k": "s", "h": "Église devenue hôtel, usine devenue musée.", "g": 4},
+  {"s": "De l’eau", "t": "Une fontaine, un puits ou un lavoir", "k": "s", "h": "Cherchez une date ou un blason dessus.", "g": 4, "v": 1},
+  {"s": "Un rempart", "t": "Une ancienne limite de la ville", "k": "s", "h": "Mur, tour, porte, fossé.", "g": 4, "v": 1}],
+ eglise:[
+  {"s": "Un saint", "t": "Un saint que je reconnais à son objet", "k": "s", "h": "Clé, roue, épée, lion : l’objet donne le nom.", "g": 0},
+  {"s": "Une Marie", "t": "Une image de Marie", "k": "s", "h": "Avec l’Enfant, en deuil, couronnée… laquelle ?", "g": 0, "id": "marie"},
+  {"s": "Une martyre", "t": "Une sainte martyre", "k": "s", "h": "Palme, roue, tour, tenailles.", "g": 0},
+  {"s": "Un moine", "t": "Un moine ou une religieuse", "k": "s", "h": "De quelle couleur est l’habit ?", "g": 0},
+  {"s": "Un ange", "t": "Un ange qui fait quelque chose", "k": "s", "h": "Il joue, annonce, pèse, combat.", "g": 0},
+  {"s": "Un Christ", "t": "Un Christ en croix", "k": "s", "h": "Trois ou quatre clous ? Yeux ouverts ou fermés ?", "g": 0, "id": "christcroix"},
+  {"s": "Un donateur", "t": "Quelqu’un qui n’est pas un saint", "k": "s", "h": "Donateur, évêque, soldat, passant.", "g": 0},
+  {"s": "Le diable", "t": "Un diable ou un monstre", "k": "s", "h": "Sous un pied, dans un coin, sur un chapiteau.", "g": 0},
+  {"s": "Une scène", "t": "Une histoire en plusieurs images", "k": "s", "h": "Vitrail, retable, chemin de croix.", "g": 0},
+  {"s": "Un métal", "t": "Un objet en métal précieux", "k": "s", "h": "Calice, croix, lampe, reliquaire.", "g": 1, "id": "d_orfevrerie"},
+  {"s": "Du bois", "t": "Du bois sculpté", "k": "s", "h": "Stalles, chaire, confessionnal, retable.", "g": 1},
+  {"s": "Un tissu", "t": "Un tissu, vrai ou imité", "k": "s", "h": "Bannière, nappe, drapé sculpté.", "g": 1},
+  {"s": "Une relique", "t": "Un reliquaire", "k": "s", "h": "Que contient-il, d’après sa forme ?", "g": 1, "id": "reliquaire"},
+  {"s": "L’eau", "t": "Un bénitier ou des fonts baptismaux", "k": "s", "h": "Une coquille, une cuve, un couvercle ?", "g": 1, "id": "fonts"},
+  {"s": "L’orgue", "t": "L’orgue ou un ange musicien", "k": "s", "h": "Combien d’instruments trouvez-vous ?", "g": 1, "id": "orgue"},
+  {"s": "Un livre", "t": "Un livre sculpté ou peint", "k": "s", "h": "Qui le tient ?", "g": 1},
+  {"s": "Un cadeau", "t": "Un objet offert en remerciement", "k": "s", "h": "Plaque, bateau, cœur, béquille.", "g": 1, "id": "exvoto"},
+  {"s": "Un arc", "t": "Un arc, rond ou brisé", "k": "s", "h": "Rond : plutôt roman ou classique. Brisé : plutôt gothique.", "g": 2, "id": "ar_arcs"},
+  {"s": "En hauteur", "t": "Quelque chose tout en haut", "k": "s", "h": "Voûte, clé, chapiteau : levez la tête.", "g": 2},
+  {"s": "Un chapiteau", "t": "Un chapiteau décoré", "k": "s", "h": "Feuilles, bêtes ou personnages ?", "g": 2, "id": "chapiteau"},
+  {"s": "La voûte", "t": "La voûte", "k": "s", "h": "Arêtes, nervures, berceau, coupole ?", "g": 2, "id": "voute"},
+  {"s": "Le portail", "t": "Le décor autour de la porte", "k": "s", "h": "Qui occupe la place du centre ?", "g": 2, "id": "tympan"},
+  {"s": "Un recoin", "t": "Une petite chapelle", "k": "s", "h": "À qui est-elle dédiée ?", "g": 2},
+  {"s": "Deux époques", "t": "Deux époques côte à côte", "k": "s", "h": "Un arc bouché, un mur repris, un autel plus récent.", "g": 2},
+  {"s": "Le sol", "t": "Un détail du sol", "k": "s", "h": "Dalle, carreau, tombe, labyrinthe.", "g": 2},
+  {"s": "Une trace", "t": "Une trace de quelqu’un", "k": "s", "h": "Un nom, un blason, un ex-voto, une tombe.", "g": 3},
+  {"s": "Un animal", "t": "Un animal sculpté ou peint", "k": "s", "h": "Lion, agneau, colombe, dragon : il désigne souvent quelqu’un.", "g": 3},
+  {"s": "Des mots", "t": "Une inscription", "k": "s", "h": "Sur une dalle, un cadre, un vitrail, une cloche.", "g": 3},
+  {"s": "Un triangle", "t": "Un triangle, un œil ou un monogramme", "k": "s", "h": "IHS, MA, œil dans un triangle.", "g": 3},
+  {"s": "Un crâne", "t": "Un crâne ou des os", "k": "s", "h": "Au pied d’une croix, sur une tombe.", "g": 3},
+  {"s": "Une fleur", "t": "Une fleur ou un fruit", "k": "s", "h": "Lys, rose, grenade, vigne.", "g": 3},
+  {"s": "Une couronne", "t": "Une couronne", "k": "s", "h": "D’or, d’épines, d’étoiles, de fleurs ?", "g": 3},
+  {"s": "Une date", "t": "Une date", "k": "s", "h": "Sur un autel, une cloche, un tableau.", "g": 3},
+  {"s": "La lumière", "t": "Un effet de lumière", "k": "s", "h": "Un vitrail, une ombre, un reflet sur la pierre.", "g": 4},
+  {"s": "Un bleu", "t": "Un bleu de vitrail ou de manteau", "k": "s", "h": "Comparez-le à celui d’à côté.", "g": 4, "id": "vitrail"},
+  {"s": "De l’or", "t": "De l’or", "k": "s", "h": "Feuille, peinture, métal, mosaïque.", "g": 4},
+  {"s": "Un rouge", "t": "Un rouge", "k": "s", "h": "Manteau, sang, feu, rideau.", "g": 4},
+  {"s": "Un trompe-l’œil", "t": "Une matière imitée", "k": "s", "h": "Faux marbre, fausse colonne, faux ciel.", "g": 4, "id": "f_trompeloeil"},
+  {"s": "L’usure", "t": "Une trace d’usure", "k": "s", "h": "Pied poli, marche creusée, peinture effacée.", "g": 4},
+  {"s": "Un motif", "t": "Un motif répété", "k": "s", "h": "Carreaux, moulures, étoiles d’une voûte.", "g": 4}],
+ musee:[
+  {"s": "Par une femme", "t": "Une œuvre réalisée par une femme", "k": "s", "h": "Le cartel le dit. Combien en croisez-vous ?", "g": 0},
+  {"s": "Hors Occident", "t": "Une œuvre d’un artiste non occidental", "k": "s", "h": "Né hors d’Europe et d’Amérique du Nord : le cartel l’indique.", "g": 0},
+  {"s": "Du coin", "t": "Une œuvre d’un artiste né dans la région", "k": "s", "h": "Le cartel indique souvent le lieu de naissance.", "g": 0},
+  {"s": "Une signature", "t": "Une signature ou une date sur l’œuvre", "k": "s", "h": "En bas, au dos d’un socle, sur un objet peint.", "g": 0},
+  {"s": "Plus jeune", "t": "Une œuvre plus jeune que moi", "k": "s", "h": "La date est sur le cartel.", "g": 0},
+  {"s": "Anonyme", "t": "Une œuvre dont on ignore l’auteur", "k": "s", "h": "« Anonyme », « atelier de », « entourage de ».", "g": 0},
+  {"s": "Un don", "t": "Une œuvre offerte au musée", "k": "s", "h": "« Don », « legs » : c’est au bas du cartel.", "g": 0},
+  {"s": "Des mots", "t": "Une œuvre avec des mots", "k": "s", "h": "Peints, gravés, imprimés, cousus.", "g": 0},
+  {"s": "Matière", "t": "Un matériau inattendu", "k": "s", "h": "Ni toile, ni marbre, ni bronze.", "g": 1},
+  {"s": "Une technique", "t": "Une technique que je sais nommer", "k": "s", "h": "Huile, fresque, bronze, vidéo…", "g": 1},
+  {"s": "Coups de pinceau", "t": "Des coups de pinceau bien visibles", "k": "s", "h": "De près, des taches. À quelle distance l’image apparaît-elle ?", "g": 1},
+  {"s": "Sur papier", "t": "Une œuvre sur papier", "k": "s", "h": "Dessin, gravure, photo, affiche.", "g": 1},
+  {"s": "Du bois", "t": "Une œuvre en bois", "k": "s", "h": "Sculptée, peinte, assemblée ?", "g": 1},
+  {"s": "Un accident", "t": "Une fissure, une coulure ou une réparation", "k": "s", "h": "Voulue ou non ?", "g": 1},
+  {"s": "Un tissu", "t": "Un tissu parfaitement imité", "k": "s", "h": "Velours, dentelle, satin, marbre drapé.", "g": 1},
+  {"s": "Un reflet", "t": "Un reflet", "k": "s", "h": "Œil, verre, armure, eau, vitre.", "g": 1},
+  {"s": "Un regard", "t": "Un portrait qui regarde le visiteur", "k": "s", "h": "Faites deux pas de côté : vous suit-il ?", "g": 2, "id": "g_portrait"},
+  {"s": "Des mains", "t": "Des mains qui disent quelque chose", "k": "s", "h": "Elles montrent, prient, tiennent, cachent.", "g": 2},
+  {"s": "Un animal", "t": "Un animal", "k": "s", "h": "Au premier plan ou caché dans un coin.", "g": 2},
+  {"s": "De dos", "t": "Un personnage de dos", "k": "s", "h": "Que regarde-t-il ?", "g": 2},
+  {"s": "À table", "t": "De la nourriture ou une boisson", "k": "s", "h": "Fraîche, entamée, abîmée ?", "g": 2, "id": "g_naturemorte"},
+  {"s": "Un travail", "t": "Quelqu’un qui travaille", "k": "s", "h": "Avec quel outil ?", "g": 2, "id": "g_genre"},
+  {"s": "Une foule", "t": "Une œuvre à plus de dix personnages", "k": "s", "h": "Lequel vous regarde ?", "g": 2},
+  {"s": "Personne", "t": "Une œuvre sans personne", "k": "s", "h": "Paysage, objets, formes.", "g": 2},
+  {"s": "Un détail", "t": "Un détail minuscule", "k": "s", "h": "Une main, un objet au bord, une coulure.", "g": 2},
+  {"s": "Abstraite", "t": "Une œuvre abstraite", "k": "s", "h": "Rien de reconnaissable : formes, couleurs, matière.", "g": 3, "id": "abstraction"},
+  {"s": "La lumière", "t": "Une lumière dont on voit la source", "k": "s", "h": "Fenêtre, bougie, soleil, lampe.", "g": 3},
+  {"s": "Clair-obscur", "t": "Une forme éclairée dans le noir", "k": "s", "h": "D’où vient la lumière ?", "g": 3},
+  {"s": "Une couleur", "t": "Une œuvre presque d’une seule couleur", "k": "s", "h": "Combien de nuances ?", "g": 3},
+  {"s": "Répétition", "t": "Une forme répétée", "k": "s", "h": "Cherchez ce qui change d’une fois à l’autre.", "g": 3},
+  {"s": "Au loin", "t": "Un arrière-plan qui raconte autre chose", "k": "s", "h": "Une ville, une route, une petite scène.", "g": 3},
+  {"s": "Coupé", "t": "Quelque chose de coupé par le bord", "k": "s", "h": "Un corps, un arbre, un meuble.", "g": 3},
+  {"s": "Sans cadre", "t": "Une œuvre sans cadre ni socle", "k": "s", "h": "Posée au sol, pendue, collée au mur.", "g": 3},
+  {"s": "Le lieu", "t": "Un détail du lieu lui-même", "k": "s", "h": "Une voûte, une fenêtre, un sol, une lumière.", "g": 4},
+  {"s": "À contourner", "t": "Une œuvre dont on fait le tour", "k": "s", "h": "Elle change quand vous bougez.", "g": 4},
+  {"s": "Plus grande", "t": "Une œuvre plus grande que moi", "k": "s", "h": "Placez quelqu’un à côté pour l’échelle.", "g": 4},
+  {"s": "Toute petite", "t": "Une œuvre plus petite que ma main", "k": "s", "h": "Bijou, monnaie, miniature, esquisse.", "g": 4},
+  {"s": "Un cadre", "t": "Un cadre remarquable", "k": "s", "h": "Aussi travaillé que l’œuvre ?", "g": 4},
+  {"s": "Voisines", "t": "Deux œuvres qui se répondent", "k": "s", "h": "Même sujet, même geste, même couleur.", "g": 4},
+  {"s": "La vue", "t": "Une fenêtre et ce qu’elle montre", "k": "s", "h": "Le dehors ressemble-t-il à une œuvre ?", "g": 4},
+  {"s": "Qui bouge", "t": "Une œuvre qui bouge", "k": "s", "h": "Écran, eau, moteur, air.", "g": 4}]
 };
 const ZN=12;
 let ZEN=store.get('zen',null),ZPEND=null,ZQ=[],ZSET={ven:null,other:'',an:'fin',st:0,open:null};
 if(ZEN&&!ZEN.m)ZEN=null;
 const zsave=()=>store.set('zen',ZEN);
-const zmis=k=>ZMIS[k]||(isCity(k)?ZMIS._v:0)||(VBY[k]?{cathedrale:ZMIS._e,basilique:ZMIS._e,eglise:ZMIS._e,chapelle:ZMIS._e,couvent:ZMIS._e,edifice:ZMIS._b,plein:ZMIS._b}[VBY[k].t]:0)||ZMIS._;
-const zM=z=>z.M||[...(z.ven==='bellasartes'?ZMIS._:zmis(z.ven)).slice(0,7),...ZM_FEEL];
+const zpool=k=>{const t=isCity(k)?'ville':VBY[k]?VBY[k].t:'';
+ if(['cathedrale','basilique','eglise','chapelle','couvent'].includes(t))return ZPOOL.eglise;
+ return t==='ville'?ZPOOL.rue:['edifice','plein'].includes(t)?ZPOOL.rue.filter(x=>!x.v):ZPOOL.musee};
+/* Les missions jamais réussies d'abord, au hasard ; puis les plus anciennement réussies */
+const zrank=L=>{const H=store.get('zmh',{});return L.map(x=>[H[x.t]||0,Math.random(),x]).sort((a,b)=>a[0]-b[0]||a[1]-b[1]).map(x=>x[2])};
+const zmix=L=>L.map(x=>[Math.random(),x]).sort((a,b)=>a[0]-b[0]).map(x=>x[1]);
+function zdraw(k,want){
+ const P=zpool(k),out=P.filter(x=>(want||[]).includes(x.s)).slice(0,ZN),G={};
+ zrank(P).forEach(x=>{if(!out.includes(x))(G[x.g]??=[]).push(x)});
+ const n=g=>out.filter(x=>x.g===g).length,gs=zmix(Object.keys(G).map(Number));
+ while(out.length<ZN){const g=gs.filter(g=>G[g].length).sort((a,b)=>n(a)-n(b))[0];if(g==null)break;out.push(G[g].shift())}
+ return zmix(out)}
+/* Remplace une mission par une autre du même groupe si possible, sans reproposer celles déjà écartées */
+function zswap(M,i,no,k){
+ const free=()=>zrank(zpool(k).filter(x=>!M.some(y=>y.s===x.s||y.t===x.t)&&!no.includes(x.s)));
+ no.push(M[i].s);let F=free();if(!F.length){no.splice(0,no.length,M[i].s);F=free()}
+ const x=F.find(x=>x.g===M[i].g)||F[0];if(x)M[i]=x}
+const zset=()=>{if(!ZSET.M||ZSET.Mk!==ZSET.ven){ZSET.M=zdraw(ZSET.ven,ZSET.wk===ZSET.ven?ZSET.want:null);ZSET.Mk=ZSET.ven;ZSET.no=[]}return ZSET.M};
+const zM=z=>z.M||[...zpool(z.ven).slice(0,7),...ZM_FEEL];
 const zven=z=>z.ven==='_'?(z.other||'Visite'):(vinfo(z.ven).n||z.ven);
 const zshort=z=>isCity(z.ven)?z.ven.slice(1):z.ven==='guggenheim'?'Guggenheim':zven(z);
 const zdone=z=>Object.keys(z.m).length;
@@ -2244,17 +2302,17 @@ let ZBUSY=false;
 function zscreen(head,main,foot,cls){if(ZBUSY)return;ZBUSY=true;try{const a=document.activeElement;if(a&&a.blur&&a.closest&&a.closest('#zenb'))a.blur()}catch(e){}$('zenb').innerHTML=`<div class="zs${cls?' '+cls:''}"><div class="zh">${head}</div><div class="zm">${main}</div><div class="zf">${foot}</div></div>`;ZBUSY=false}
 const zx=`<button class="zx" data-z="quit" aria-label="Quitter la flânerie">✕</button>`;
 function zgrid(M,m,live){return `<div class="zgrid">${M.map((x,i)=>{const s=m&&m[i];return `<button class="zt ks${s?' on':''}" data-zo="${i}" ${s?`style="background-image:url('${s.img}')"`:''}><span class="ztk">${i+1}</span><span class="ztt">${esc(s?x.s:x.t)}</span>${s?'<span class="ztc">✓</span>':''}</button>`}).join('')}</div>`}
-function zenStart(k){if(k){ZSET.ven=k;ZSET.pl=null}ZSET.st=0;location.hash='zen'}
+function zenStart(k){ZSET.M=null;ZSET.want=null;if(k){ZSET.ven=k;ZSET.pl=null}ZSET.st=0;location.hash='zen'}
 function drawZen(){
  if(!$('zenb'))return;document.body.classList.add('zen');
  const z=ZEN;
  if(!z){
   if(ZSET.ven==null){const p=ZSET.pl=plOf(store.get('lastm',''));ZSET.ven=p.k&&p.k!=='_'?p.k:'_';ZSET.other=plName(p)}
-  const st=ZSET.st,M=zmis(ZSET.ven),close=`<span class="zk">Flânerie</span>${zx}`;
+  const st=ZSET.st,M=st===3?zset():[],close=`<span class="zk">Flânerie</span>${zx}`;
   if(st===0)return zscreen(close,`<h2 class="zbig">12 missions.<br>12 photos.</h2><p class="zl">Un cherche-et-trouve pour mieux observer. Ni points ni badges pendant la visite.</p>`,`<button class="btn big" data-zs="1">Préparer ma visite</button>`);
   if(st===1){if(!ZSET.pl)ZSET.pl=ZSET.ven==='_'?{c:'_',k:'_',o:ZSET.other}:plOf(vinfo(ZSET.ven).n);return zscreen(close,`<p class="zq">Où allez-vous ?</p><div class="plw" data-w="z">${plUI(ZSET.pl,true)}</div>`,`<button class="btn alt" data-zs="0">Retour</button><button class="btn" data-zs="2">Suivant</button>`);}
   if(st===2)return zscreen(close,`<p class="zq">L’analyse de vos photos</p><div class="zopts"><button class="zo" data-zan="fin" aria-pressed="${ZSET.an==='fin'}"><b>À la fin</b><span>Rien à lire pendant la visite</span></button><button class="zo" data-zan="live" aria-pressed="${ZSET.an==='live'}"><b>Pendant la visite</b><span>Seulement si je la demande</span></button></div>`,`<button class="btn alt" data-zs="1">Retour</button><button class="btn" data-zs="3">Suivant</button>`);
-  if(ZSET.open!=null){const x=M[ZSET.open];return zscreen(close,zmcard(x),`<button class="btn" data-zclose="1">Retour aux missions</button>`)}
+  if(ZSET.open!=null){const x=M[ZSET.open];return zscreen(close,zmcard(x,ZSET.open),`<button class="btn" data-zclose="1">Retour aux missions</button>`)}
   return zscreen(`<span class="zk">Vos 12 missions</span>${zx}`,zgrid(M,null)+`<p class="note zc">Touchez une mission pour la lire. Pendant la visite, vous pourrez photographier ou importer des photos déjà prises.</p>`,`<button class="btn alt" data-zs="2">Retour</button><button class="btn big" data-z="go">Commencer</button>`,'zpanel');
  }
  const M=zM(z),n=zdone(z);
@@ -2265,7 +2323,7 @@ function drawZen(){
   }
   if(ZPEND){const x=M[ZPEND.i];return zscreen(`<span class="zk">${esc(x.s)}</span>`,`<img class="zimg" src="${ZPEND.img}" alt="Votre photo">${zdup(ZPEND.img)}<input type="text" id="znote" placeholder="Note (facultatif)" aria-label="Note" autocomplete="off">`,`<button class="btn alt" data-z="drop">Annuler</button><button class="btn" data-z="keep">Garder</button>`)}
   if(z.open!=null){const i=z.open,x=M[i],s=z.m[i];
-   if(!s)return zscreen(`<span class="zk">Mission ${i+1} sur ${ZN}</span>`,zmcard(x),`<button class="btn alt" data-zclose="1">Retour</button><label class="btn alt zgal">Galerie<input type="file" id="zphotog" accept="image/*" hidden></label><label class="btn big zshoot">Photo<input type="file" id="zphoto" accept="image/*" capture="environment" hidden></label>`);
+   if(!s)return zscreen(`<span class="zk">Mission ${i+1} sur ${ZN}</span>`,zmcard(x,i),`<button class="btn alt" data-zclose="1">Retour</button><label class="btn alt zgal">Galerie<input type="file" id="zphotog" accept="image/*" hidden></label><label class="btn big zshoot">Photo<input type="file" id="zphoto" accept="image/*" capture="environment" hidden></label>`);
    return zscreen(`<span class="zk">${esc(x.s)}</span>`,`<img class="zimg sm" src="${s.img}" alt="Votre photo"><p class="zw zc">${esc(x.t)}</p>${s.note?`<p class="zl zc">« ${esc(s.note)} »</p>`:''}${z.an==='live'?zana(s,i):''}`,`<button class="btn alt" data-zdel="${i}">Retirer</button><button class="btn" data-zclose="1">Retour aux missions</button>`);
   }
   return zscreen(`<span class="zk">${esc(zshort(z))} · ${n}/${ZN}</span><button class="zx zend" data-z="end">Terminer</button>`,zgrid(M,z.m),`<button class="btn alt" data-z="abandon">Abandonner</button><label class="btn alt zimp">Importer<input type="file" id="zmulti" accept="image/*" multiple hidden></label>`,'zpanel');
@@ -2288,7 +2346,7 @@ function drawZen(){
    `${back}<button class="btn" data-z="save">${k?`Ajouter ${k} photo${k>1?'s':''} et terminer`:'Terminer'}</button>`);
  }
 }
-function zmcard(x){return `<div class="zcard"><h2>${esc(x.t)}</h2><p class="zl">${esc(x.h)}</p>${x.id&&BY[x.id]?`<button class="zlink" data-id="${x.id}">${esc(BY[x.id].nom)}, la fiche</button>`:''}</div>`}
+function zmcard(x,i){return `<div class="zcard"><h2>${esc(x.t)}</h2><p class="zl">${esc(x.h)}</p>${x.id&&BY[x.id]?`<button class="zlink" data-id="${x.id}">${esc(BY[x.id].nom)}, la fiche</button>`:''}<button class="btn alt zch" data-zch="${i}">Changer</button></div>`}
 function zana(s,i){
  if(s.busy)return '<p class="zana">Claude regarde la photo…</p>';
  if(s.ana)return `<div class="zana">${s.ana.oeuvre?`<b>${esc(s.ana.oeuvre)}</b>`:''}${s.ana.regard?`<p>${esc(s.ana.regard)}</p>`:''}${s.ana.question?`<p class="note">${esc(s.ana.question)}</p>`:''}</div>`;
@@ -2346,6 +2404,7 @@ async function zFinish(){
    else{const sm=await shrink(blob,320,.7);store.set('th:'+rec.id,sm.data)}}catch(e){}
   await saveCap(rec);n++;
  }
+ {const H=store.get('zmh',{});Object.keys(z.m).forEach(i=>{if(M[i])H[M[i].t]=Date.now()});store.set('zmh',H)}
  const log=store.get('zenlog',[]);const fv=z.fav!=null&&z.m[z.fav];
  if(zdone(z))log.unshift({ven:z.ven,nom:zven(z),d:z.d,n:ZN,used:zdone(z),fav:fv?(fv.ana?.oeuvre||fv.note||M[z.fav].s):'',q1:z.q1||'',...(shr===null?{}:{sh:shr})});
  store.set('zenlog',log.slice(0,30));if(PRF.on)schedProf();
@@ -2353,7 +2412,7 @@ async function zFinish(){
  location.hash='collection';drawAll();
  toast(null,n?`<b>Visite terminée</b> · ${n} photo${n>1?'s':''} ajoutée${n>1?'s':''}${after.pts>before.pts?` · +${after.pts-before.pts} points`:''}`:'<b>Visite terminée</b>');
 }
-function zenLeave(){document.body.classList.remove('zen');ZSET.st=0;ZSET.open=null}
+function zenLeave(){document.body.classList.remove('zen');ZSET.st=0;ZSET.open=null;ZSET.M=null;ZSET.want=null}
 document.addEventListener('change',e=>{
  const t=e.target;if(!t.closest||!t.closest('#v-zen'))return;
  if(t.dataset.zpl!=null&&ZEN){const s=ZEN.m[+t.dataset.zpl];if(s){s.v=t.value;zsave()}}
@@ -2369,6 +2428,7 @@ document.addEventListener('click',e=>{
  if(x=g('[data-zs]')){ZSET.st=+x.dataset.zs;ZSET.open=null;drawZen();return}
  if(x=g('[data-zan]')){ZSET.an=x.dataset.zan;drawZen();return}
  if(x=g('[data-zo]')){const i=+x.dataset.zo;if(ZEN)ZEN.open=i;else ZSET.open=i;drawZen();return}
+ if(x=g('[data-zch]')){const i=+x.dataset.zch;if(ZEN){if(!ZEN.m[i]){ZEN.M=zM(ZEN).slice();zswap(ZEN.M,i,ZEN.no??=[],ZEN.ven);zsave()}}else zswap(zset(),i,ZSET.no,ZSET.ven);drawZen();return}
  if(x=g('[data-zclose]')){if(ZEN){ZEN.open=null;zsave()}else ZSET.open=null;drawZen();return}
  if(x=g('[data-zdel]')){if(ZEN){delete ZEN.m[+x.dataset.zdel];if(ZEN.fav===+x.dataset.zdel)ZEN.fav=null;ZEN.open=null;zsave();drawZen()}return}
  if(x=g('[data-zq]')){if(ZEN&&ZQ.length){const im=ZQ.shift();ZEN.m[+x.dataset.zq]={img:im,note:'',f:[],d:ZDT.get(im)||''};zsave();drawZen()}return}
@@ -2377,7 +2437,7 @@ document.addEventListener('click',e=>{
  if(x=g('[data-zfav]')){if(ZEN){const i=+x.dataset.zfav;ZEN.fav=ZEN.fav===i?null:i;zsave();drawZen()}return}
  if(x=g('[data-zun]')){if(ZEN){const [i,id]=x.dataset.zun.split(':');const s=ZEN.m[+i];if(s){s.f=(s.f||[]).filter(v=>v!==id);zsave();drawZen()}}return}
  const b=g('[data-z]');if(!b)return;const k=b.dataset.z;
- if(k==='go'){ZEN={phase:'visit',M:zmis(ZSET.ven),ven:ZSET.ven,other:ZSET.other,an:ZSET.an,d:today(),ts:Date.now(),m:{},fav:null,open:null,rs:0};ZSET.open=null;zsave();drawZen()}
+ if(k==='go'){ZEN={phase:'visit',M:zset(),no:ZSET.no,ven:ZSET.ven,other:ZSET.other,an:ZSET.an,d:today(),ts:Date.now(),m:{},fav:null,open:null,rs:0};ZSET.open=null;ZSET.M=null;ZSET.want=null;zsave();drawZen()}
  else if(k==='abandon'&&ZEN){const n=zdone(ZEN);if(n&&!b.dataset.ok){b.dataset.ok=1;b.classList.remove('alt');b.textContent=n>1?`Perdre ${n} photos ?`:'Perdre la photo ?';setTimeout(()=>{if(b.isConnected){delete b.dataset.ok;b.classList.add('alt');b.textContent='Abandonner'}},4000);return}
   ZEN=null;ZPEND=null;ZQ=[];ZDUP.clear();store.del('zen');zenLeave();location.hash='accueil';toast(null,'Flânerie abandonnée')}
  else if(k==='quit'){ZEN=null;store.del('zen');ZQ=[];zenLeave();location.hash='collection'}
@@ -2399,7 +2459,7 @@ document.addEventListener('click',e=>{
  const zm=T.closest('[data-zoom]');if(zm){const c=CAPS.find(x=>x.id===zm.dataset.zoom);const z=$('pzoom');if(!c||!z)return;if(z.dataset.cur===c.id){z.innerHTML='';z.dataset.cur='';return}z.dataset.cur=c.id;const src=c.u||THUMB(c.id);z.innerHTML=`<figure class="pzf"><img src="${esc(src)}" alt="Votre photo"><figcaption>${c.s?esc(SUPL[c.s]||'')+' · ':''}${esc(c.m||'Lieu non précisé')}${c.d?' · '+esc(c.d.split('-').reverse().join('/')):''}<br><br><select class="ssel" data-setsup="${esc(c.id)}" aria-label="Support de cette photo"><option value="">Support : non précisé</option>${SUP.map(([k,l])=>`<option value="${k}" ${c.s===k?'selected':''}>${esc(l)}</option>`).join('')}</select><br>Sur cette photo : ${c.f.filter(i=>BY[i]).map(i=>`<button class="lnk" data-id="${i}">${esc(BY[i].nom)}</button>`).join(', ')}${c.r?', '+esc(c.r.n):''}</figcaption></figure>`;z.scrollIntoView({behavior:'smooth',block:'nearest'});return}
  const bg=T.closest('[data-badge]');if(bg){BSEL=BSEL===bg.dataset.badge?null:bg.dataset.badge;drawCollection();if(BSEL)$('bdet').scrollIntoView({behavior:'smooth',block:'nearest'});return}
  const sc=T.closest('[data-sec]');if(sc)setTimeout(()=>{const el=$(sc.dataset.sec);if(el)el.scrollIntoView({block:'start'})},80);
- const zv=T.closest('[data-zven]');if(zv){ZSET.ven=zv.dataset.zven;ZSET.pl=null;ZSET.st=0;closeDlg();location.hash='zen';return}
+ const zv=T.closest('[data-zven]');if(zv){ZSET.ven=zv.dataset.zven;ZSET.M=null;ZSET.wk=ZSET.ven;ZSET.want=(zv.dataset.zms||'').split('|').filter(Boolean);ZSET.pl=null;ZSET.st=0;closeDlg();location.hash='zen';return}
  const cp=T.closest('[data-cap]');if(cp){openCap(cp.dataset.cap);return}
  const su=T.closest('[data-sup]');if(su&&CAP){CAP.s=CAP.s===su.dataset.sup?'':su.dataset.sup;drawCap();return}
  const pk=T.closest('[data-pick]');if(pk&&CAP){CAP.f.add(pk.dataset.pick);drawCap();$('capq').focus();return}
