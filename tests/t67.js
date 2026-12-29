@@ -1,0 +1,40 @@
+const ROOT=require('path').resolve(__dirname,'..');
+const {chromium}=require('playwright');const fs=require('fs');(async()=>{const b=await chromium.launch();const e=[];const D={};const G='Musée Guggenheim Bilbao';
+const H='https://x.test';const R=ROOT+'';
+const seed=(u,l)=>l.forEach(([id,f,m,d,ts,im],i)=>D[`data/users/${u}/${id}`]={id,f:f.split(' '),m,d,ts,u:'/_blob/'+im});
+seed('A',[['a1','serra minimalisme',G,'2025-03-23',10,'monet'],['a2','koons neopop',G,'2025-03-23',20,'rodin'],['a3','popart lichtenstein',G,'2025-03-23',30,'monet'],['a5','goya',G,'2025-03-25',60,'monet'],['a4','gothique','Cathédrale Sainte-Marie de Bayonne','2025-03-21',5,'gothique']]);
+seed('B',[['b1','impressionnisme monet','KANAL – Centre Pompidou','2025-03-24',40,'monet']]);
+const mk=async(uid,ro,w=360,loc)=>{const c=await b.newContext({viewport:{width:w,height:780}});await c.route('**/*',r=>{const u=new URL(r.request().url()).pathname;if(u==='/')return r.fulfill({contentType:'text/html; charset=utf-8',body:fs.readFileSync(R+'/index.html')});let f=R+u;if(u.startsWith('/_blob/')){f=R+'/img/'+u.slice(7)+'.jpg';if(!fs.existsSync(f))f=R+'/img/monet.jpg'}r.fulfill(fs.existsSync(f)?{contentType:f.endsWith('.js')?'text/javascript':'image/jpeg',body:fs.readFileSync(f)}:{status:404,body:''})});
+await c.exposeFunction('_db',(op,p,v)=>{if(op==='get')return D[p]??null;if(op==='list')return Object.entries(D).filter(([k])=>k.startsWith(p+'/')&&!k.slice(p.length+1).includes('/')).map(([k,v])=>[k.split('/').pop(),v]);
+ const own=p.startsWith('data/users/'+uid+'/')||['profils','likes','coms'].some(x=>p===x+'/'+uid);if(ro||!own)return {__err:1};if(op==='set'){if(JSON.stringify(v).includes('null'))console.log('NULL?',p);D[p]=v}else delete D[p];return 1});
+await c.addInitScript(uid=>{const ck=x=>{if(x&&x.__err)throw Object.assign(new Error('permission denied'),{code:'permission-denied'});return x};
+const doc=p=>({get:async()=>{const v=await _db('get',p);return {id:p.split('/').pop(),exists:!!v,data:()=>v,metadata:{fromCache:false}}},set:async v=>{for(const k in v)if(v[k]===undefined)throw new Error('undefined '+k);ck(await _db('set',p,v));(window._sn||[]).forEach(([q,ok])=>{if(p.startsWith(q+'/'))ls(q).then(ok)})},delete:async()=>ck(await _db('del',p))});
+const ls=async p=>{const l=await _db('list',p);return {empty:!l.length,metadata:{fromCache:false},docs:l.map(([id,v])=>({id,exists:true,data:()=>v}))}};
+const db={doc,collection:p=>({get:()=>ls(p),doc:i=>doc(p+'/'+i),onSnapshot:ok=>{(window._sn=window._sn||[]).push([p,ok]);ls(p).then(ok);return()=>{}}})};
+window.claude={use:async n=>n==='db'?db:n==='user'?{id:async()=>uid}:n==='assets'&&true?{upload:async b=>({id:'monet',url:'/_blob/monet',s:b.size}),delete:async()=>{}}:null}},uid);
+if(loc)await c.addInitScript(()=>{if(!localStorage.getItem('lar:i')){localStorage.setItem('lar:i','1');localStorage.setItem('lar:caps',JSON.stringify([{id:'n1',f:['monet'],m:'',d:'2025-03-24',ts:50}]));localStorage.setItem('lar:th:n1',JSON.stringify('data:image/jpeg;base64,/9j/4AAQ'))}});const p=await c.newPage();p.setDefaultTimeout(5000);p.on('pageerror',x=>e.push(uid+' '+x.message));await p.goto(H+'/#communaute');await p.waitForTimeout(700);return p};
+const T=(p,s='#commu')=>p.evaluate(s=>document.querySelector(s).innerText.replace(/\s*\n\s*/g,' / ').slice(0,420),s);
+const ok=(n,v)=>{console.log((v?'ok ':'ECHEC ')+n);if(!v)e.push(n)};
+
+
+const NOW=new Date('2025-03-29T12:00:00');const go=async(p,h)=>{await p.goto(H+'/'+h);await p.waitForTimeout(400)};
+const PK=async(p,v)=>{await p.focus('.plw [data-pc="'+(v[0]==='c'?'c':'k')+'"]');await p.click('.plw .plo[data-pv="'+v+'"]')};const IM=ROOT+'/img/monet.jpg';
+const A=await mk('A');await A.clock.setFixedTime(NOW);await go(A,'#communaute');await A.click('[data-ct="moi"]');await A.fill('#prfname','Alix');await A.check('#prfon');await A.waitForTimeout(300);
+await go(A,'#zen');await A.click('[data-zs="1"]');await PK(A,'c:Évora');const W=p=>p.getAttribute('[data-zw="ville"]','aria-pressed');ok('ville par défaut',await W(A)==='true'&&!await A.locator('.plw [data-pc="k"]').count());await A.screenshot({path:'x0.png'});
+await A.click('[data-zw="lieu"]');await A.waitForTimeout(100);ok('un lieu précis',await W(A)==='false'&&await A.locator('#pll_k .plo').count()>=25);await A.screenshot({path:'x1.png'});await PK(A,'k:cenaculo');ok('lieu gardé',await A.inputValue('.plw [data-pc="k"]')==='Musée national Frei Manuel do Cenáculo'&&await W(A)==='false');await A.screenshot({path:'x2.png'});
+await PK(A,'c:Évora');ok('même ville rechoisie',await W(A)==='true');await A.click('[data-zw="lieu"]');await PK(A,'k:cenaculo');await A.click('[data-zw="ville"]');ok('retour à la ville',await W(A)==='true');
+await A.click('[data-zs="2"]');await A.click('[data-zs="3"]');ok('missions Évora',(await A.innerText('.zgrid')).includes('azulejos')&&await A.locator('.zt').count()===12);await A.click('[data-z="go"]');
+for(const i of [0,1,4]){await A.click(`[data-zo="${i}"]`);await A.setInputFiles('#zphotog',IM);await A.waitForTimeout(400);await A.click('[data-z="keep"]');await A.waitForTimeout(100)}
+await A.click('[data-z="end"]');const pl=['templeevora','','ossosevora'],fi=['Temple antique','Azulejo','Ossuaire, chapelle d’ossements'];for(let i=0;i<3;i++){if(pl[i])await A.selectOption('.zpl',pl[i]);await A.fill('[data-zadd]',fi[i]);await A.dispatchEvent('[data-zadd]','change');await A.waitForTimeout(150);await A.click(`[data-zr="${i+1}"]`)}
+await A.click('[data-z="save"]');await A.waitForTimeout(1600);const C=Object.values(D).filter(x=>x.zv);console.log(C.map(x=>x.m+' <'+x.zv+'> '+x.f));ok('lieux par photo',C.map(x=>x.m).join()==='Temple romain,Balade à Évora,Chapelle des Os');
+let P=D['profils/A'];ok('profil',P.fl.length===1&&P.fl[0].m==='Balade à Évora'&&P.fl[0].u===3);
+await go(A,'#badges');ok('badge Évora 3/4',(await A.innerText('[data-badge="gevo"]')).includes('3 / 4'));
+const B=await mk('B');console.log('B',await T(B));ok('une seule visite',await B.locator('#commu .prof',{hasText:'Évora'}).count()===1&&/Flânerie · Balade à Évora/.test(await T(B))&&(await T(B)).includes('3 photos'));
+await B.locator('.prof',{hasText:'Flânerie'}).locator('.soc [data-soc]').click();await B.waitForTimeout(200);await B.screenshot({path:'x3.png'});await B.click('#db [data-zven]');await B.waitForTimeout(200);await B.click('[data-zs="1"]');ok('même balade',await B.inputValue('.plw [data-pc="c"]')==='Évora'&&await W(B)==='true');
+const tap=(p,k,v)=>p.evaluate(([k,v])=>{const x=document.createElement('button');x.setAttribute('data-'+k,v);document.body.append(x);x.click();x.remove()},[k,v]);
+await tap(A,'ven','@Évora');await A.waitForTimeout(150);await A.screenshot({path:'x4.png'});await A.click('[data-zshare]');await A.waitForTimeout(500);ok('retirée entière',!D['profils/A'].feed.some(x=>x.z));await A.click('#dx');
+// village absent de la liste
+await go(A,'#zen');await A.click('[data-zs="1"]');await A.fill('.plw [data-pc="c"]','monsaraz');await A.click('.plo[data-pv="n:monsaraz"]');ok('village libre',await W(A)==='true');await A.click('[data-zs="2"]');await A.click('[data-zs="3"]');await A.click('[data-z="go"]');ok('missions ville',(await A.innerText('.zgrid')).includes('blason'));await A.click('[data-zo="0"]');await A.setInputFiles('#zphotog',IM);await A.waitForTimeout(400);await A.click('[data-z="keep"]');await A.click('[data-z="end"]');ok('pas de liste de lieux',!await A.locator('.zpl').count());await A.fill('[data-zadd]','Azulejo');await A.dispatchEvent('[data-zadd]','change');await A.waitForTimeout(150);await A.click('[data-zr="1"]');await A.click('[data-z="save"]');await A.waitForTimeout(900);
+ok('Balade à Monsaraz',Object.values(D).some(x=>x.m==='Balade à Monsaraz'));await go(A,'#lieux');console.log((await A.innerText('#cven')).replace(/\n+/g,' / ').slice(0,300));await A.screenshot({path:'x5.png'});
+await A.evaluate(()=>document.querySelector('#capopen').click());await A.waitForTimeout(150);ok('photo suivante',await A.inputValue('.plw [data-pc="c"]')==='Monsaraz');
+console.log(e);await b.close();process.exit(e.length?1:0)})();

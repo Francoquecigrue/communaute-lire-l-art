@@ -1,0 +1,14 @@
+const ROOT=require('path').resolve(__dirname,'..');
+const {chromium}=require('playwright');(async()=>{const b=await chromium.launch();const e=[];const ok=(n,v)=>{console.log((v?'ok ':'ECHEC ')+n);if(!v)e.push(n)};
+const p=await (await b.newContext({viewport:{width:360,height:780}})).newPage();p.setDefaultTimeout(5000);p.on('pageerror',x=>e.push(x.message));const U='file://'+ROOT+'/index.html';
+const G=k=>p.evaluate(k=>JSON.parse(localStorage.getItem('lar:'+k)),k);const go=async h=>{await p.goto(U+h);await p.waitForTimeout(300)};
+const start=async()=>{await go('#zen');for(const s of ['[data-zs="1"]','[data-zs="2"]','[data-zs="3"]','[data-z="go"]'])await p.click(s)};
+const photo=async()=>{await p.click('[data-zo="0"]');await p.setInputFiles('#zphotog',ROOT+'/img/monet.jpg');await p.waitForTimeout(400);await p.click('[data-z="keep"]');await p.waitForTimeout(100)};
+await start();ok('en cours',!!await G('zen'));await p.click('[data-z="abandon"]');await p.waitForTimeout(200);ok('vide : abandon direct',!await G('zen')&&await p.locator('.hres').count()===0&&!await p.evaluate(()=>document.body.classList.contains('zen')));
+await start();await photo();await p.click('[data-z="abandon"]');ok('confirmation',!!await G('zen')&&(await p.innerText('[data-z="abandon"]')).includes('Perdre'));await p.screenshot({path:'w0.png'});ok('sans débordement',await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
+await p.waitForTimeout(4200);ok('revient',await p.innerText('[data-z="abandon"]')==='Abandonner');await p.screenshot({path:'w1.png'});await p.click('[data-z="abandon"]');await p.click('[data-z="abandon"]');await p.waitForTimeout(200);ok('abandonnée',!await G('zen')&&!(await G('zenlog')||[]).length);
+await start();await p.click('[data-z="end"]');await p.click('[data-z="save"]');await p.waitForTimeout(400);ok('vide non notée',!await G('zen')&&!(await G('zenlog')||[]).length);
+const old=()=>p.evaluate(()=>{const z=JSON.parse(localStorage.getItem('lar:zen'));z.d='2026-01-02';localStorage.setItem('lar:zen',JSON.stringify(z))});
+await start();await p.reload();ok('vide du jour gardée',!!await G('zen'));await old();await p.reload();await p.waitForTimeout(200);ok('vide ancienne supprimée',!await G('zen'));
+await start();await photo();await old();await p.reload();await p.waitForTimeout(200);ok('ancienne avec photo gardée',!!await G('zen'));
+console.log(e);await b.close();process.exit(e.length?1:0)})();

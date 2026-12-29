@@ -1,0 +1,11 @@
+const ROOT=require('path').resolve(__dirname,'..');
+const {chromium}=require('playwright');(async()=>{const b=await chromium.launch();const e=[];
+const ctx=await b.newContext({viewport:{width:390,height:844},deviceScaleFactor:1});
+const p=await ctx.newPage();p.on('pageerror',x=>e.push(x.message));
+await p.goto('file://'+ROOT+'/index.html#methode');await p.waitForTimeout(500);
+console.log(await p.evaluate(()=>['methrel','methart'].map(id=>id+':'+[...document.querySelectorAll('#'+id+' details.msec')].map(d=>d.querySelector('summary').textContent+'('+d.children.length+')').join(' | ')).join('\n')+'\nparent ok: '+(document.getElementById('methart').parentElement.id||document.getElementById('methart').parentElement.className)));
+await p.screenshot({path:'ml_rel.png',fullPage:true});
+await p.goto('file://'+ROOT+'/index.html#accueil');await p.click('.hpar [data-trk="art"]');await p.goto('file://'+ROOT+'/index.html#methode');await p.waitForTimeout(400);
+await p.screenshot({path:'ml_art.png',fullPage:true});
+await p.goto('file://'+ROOT+'/index.html#collection');await p.waitForTimeout(400);await p.screenshot({path:'ml_col.png',fullPage:true});
+console.log(e);await b.close()})();

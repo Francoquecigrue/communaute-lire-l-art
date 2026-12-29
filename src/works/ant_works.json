@@ -1,0 +1,690 @@
+{
+"an_zeus": {
+"t": "Statuette de Tinia (Zeus étrusque)",
+"a": "Art étrusque",
+"d": "vers 500 av. J.-C.",
+"u": "https://clevelandart.org/art/1928.196",
+"s": "Cleveland Museum of Art",
+"l": "CC0"
+},
+"an_hera": {
+"t": "Junon",
+"a": "Jan Saenredam, d’après Goltzius",
+"d": "vers 1595",
+"u": "https://clevelandart.org/art/1993.205.3",
+"s": "Cleveland Museum of Art",
+"l": "CC0"
+},
+"an_poseidon": {
+"t": "La Colère de Neptune",
+"a": "Tiziano Minio",
+"d": "vers 1600",
+"u": "https://clevelandart.org/art/1974.273",
+"s": "Cleveland Museum of Art",
+"l": "CC0"
+},
+"an_athena": {
+"t": "Lécythe à fond blanc : Athéna",
+"a": "Peintre d’Athéna",
+"d": "500–485 av. J.-C.",
+"u": "https://clevelandart.org/art/2022.42",
+"s": "Cleveland Museum of Art",
+"l": "CC0"
+},
+"an_apollon": {
+"t": "L’Apollon de Cleveland (Apollon Sauroctone)",
+"a": "Suiveur de Praxitèle",
+"d": "vers 350–200 av. J.-C.",
+"u": "https://clevelandart.org/art/2004.30",
+"s": "Cleveland Museum of Art",
+"l": "CC0"
+},
+"an_artemis": {
+"t": "Diane",
+"a": "Augustus Saint-Gaudens",
+"d": "1899",
+"u": "https://clevelandart.org/art/1946.354",
+"s": "Cleveland Museum of Art",
+"l": "CC0"
+},
+"an_aphrodite": {
+"t": "Aphrodite",
+"a": "Art grec",
+"d": "400–200 av. J.-C.",
+"u": "https://clevelandart.org/art/1927.489",
+"s": "Cleveland Museum of Art",
+"l": "CC0"
+},
+"an_ares": {
+"t": "Mars, Vénus et Cupidon",
+"a": "Allaert Claesz.",
+"d": "1520s",
+"u": "https://clevelandart.org/art/1922.371",
+"s": "Cleveland Museum of Art",
+"l": "CC0"
+},
+"an_hephaistos": {
+"t": "Vulcain, Apollon et Cupidon",
+"a": "Benedetto Montagna",
+"d": "vers 1515–20",
+"u": "https://clevelandart.org/art/1954.563",
+"s": "Cleveland Museum of Art",
+"l": "CC0"
+},
+"an_hermes": {
+"t": "Mercure (Tarots dits de Mantegna)",
+"a": "Maître des Tarots dits de Mantegna",
+"d": "before 1467",
+"u": "https://clevelandart.org/art/1924.432.42",
+"s": "Cleveland Museum of Art",
+"l": "CC0"
+},
+"an_dionysos": {
+"t": "Statuette de Dionysos",
+"a": "Art romain",
+"d": "50 av. J.-C.–50 apr. J.-C.",
+"u": "https://clevelandart.org/art/1995.9",
+"s": "Cleveland Museum of Art",
+"l": "CC0"
+},
+"an_demeter": {
+"t": "Cérès",
+"a": "Lelio Orsi",
+"d": "XVIe s.",
+"u": "https://clevelandart.org/art/1939.655",
+"s": "Cleveland Museum of Art",
+"l": "CC0"
+},
+"an_hades": {
+"t": "L’Enlèvement de Proserpine par Pluton",
+"a": "Friedrich Wilhelm Reuter",
+"d": "1803",
+"u": "https://clevelandart.org/art/2017.276",
+"s": "Cleveland Museum of Art",
+"l": "CC0"
+},
+"an_eros": {
+"t": "Cupidon (Amor)",
+"a": "Johann Liss",
+"d": "vers 1630",
+"u": "https://clevelandart.org/art/1971.100",
+"s": "Cleveland Museum of Art",
+"l": "CC0"
+},
+"an_pan": {
+"t": "Pan et Syrinx",
+"a": "Jean François de Troy",
+"d": "1720",
+"u": "https://clevelandart.org/art/1973.212",
+"s": "Cleveland Museum of Art",
+"l": "CC0"
+},
+"an_nike": {
+"t": "Statère : Niké",
+"a": "Art grec",
+"d": "vers 420–400 av. J.-C.",
+"u": "https://clevelandart.org/art/1916.982.b",
+"s": "Cleveland Museum of Art",
+"l": "CC0"
+},
+"an_muses": {
+"t": "Calliope, muse de la poésie épique",
+"a": "Charles Meynier",
+"d": "1798",
+"u": "https://clevelandart.org/art/2003.6.4",
+"s": "Cleveland Museum of Art",
+"l": "CC0"
+},
+"an_graces": {
+"t": "Les Trois Grâces",
+"a": "Jean François Janinet, d’après Pellegrini",
+"d": "1786",
+"u": "https://clevelandart.org/art/1977.94",
+"s": "Cleveland Museum of Art",
+"l": "CC0"
+},
+"an_heracles": {
+"t": "Statuette d’Héraclès",
+"a": "Art grec",
+"d": "510–500 av. J.-C.",
+"u": "https://clevelandart.org/art/2000.6",
+"s": "Cleveland Museum of Art",
+"l": "CC0"
+},
+"an_persee": {
+"t": "Persée",
+"a": "Nicolas-François Chifflart",
+"d": "1865",
+"u": "https://clevelandart.org/art/2023.18.11",
+"s": "Cleveland Museum of Art",
+"l": "CC0"
+},
+"an_thesee": {
+"t": "Thésée et Ariane",
+"a": "Lovis Corinth",
+"d": "1914",
+"u": "https://clevelandart.org/art/1954.335",
+"s": "Cleveland Museum of Art",
+"l": "CC0"
+},
+"an_achille": {
+"t": "Achille traînant le corps d’Hector",
+"a": "Pietro Testa",
+"d": "1648",
+"u": "https://clevelandart.org/art/1981.95",
+"s": "Cleveland Museum of Art",
+"l": "CC0"
+},
+"an_ulysse": {
+"t": "Circé offrant à boire aux compagnons d’Ulysse",
+"a": "Antonio da Trento, d’après Parmesan",
+"d": "1540s",
+"u": "https://clevelandart.org/art/1925.1220",
+"s": "Cleveland Museum of Art",
+"l": "CC0"
+},
+"an_orphee": {
+"t": "Orphée charmant les animaux",
+"a": "Marcantonio Raimondi",
+"d": "vers 1505",
+"u": "https://clevelandart.org/art/1930.579",
+"s": "Cleveland Museum of Art",
+"l": "CC0"
+},
+"an_jason": {
+"t": "Jason et le dragon",
+"a": "Salvator Rosa",
+"d": "vers 1663",
+"u": "https://clevelandart.org/art/1966.730",
+"s": "Cleveland Museum of Art",
+"l": "CC0"
+},
+"an_enee": {
+"t": "Énée sauvant Anchise à la chute de Troie",
+"a": "Federico Barocci",
+"d": "1587–88",
+"u": "https://clevelandart.org/art/1960.26",
+"s": "Cleveland Museum of Art",
+"l": "CC0"
+},
+"an_meduse": {
+"t": "Antéfixe à tête de Gorgone",
+"a": "Grande-Grèce",
+"d": "vers 500 av. J.-C.",
+"u": "https://clevelandart.org/art/2021.3",
+"s": "Cleveland Museum of Art",
+"l": "CC0"
+},
+"an_centaure": {
+"t": "Le Centaure",
+"a": "Auguste Louis Lepère",
+"d": "1896",
+"u": "https://clevelandart.org/art/2007.263",
+"s": "Cleveland Museum of Art",
+"l": "CC0"
+},
+"an_satyre": {
+"t": "Satyre dansant et jouant de la flûte",
+"a": "Art grec",
+"d": "300–100 av. J.-C.",
+"u": "https://clevelandart.org/art/1945.366",
+"s": "Cleveland Museum of Art",
+"l": "CC0"
+},
+"an_sphinx": {
+"t": "Sphinx",
+"a": "Grande-Grèce",
+"d": "vers 500 av. J.-C.",
+"u": "https://clevelandart.org/art/1985.49",
+"s": "Cleveland Museum of Art",
+"l": "CC0"
+},
+"an_sirene": {
+"t": "Support de miroir : sirène",
+"a": "Art grec",
+"d": "vers 475 av. J.-C.",
+"u": "https://clevelandart.org/art/1967.204",
+"s": "Cleveland Museum of Art",
+"l": "CC0"
+},
+"an_europe": {
+"t": "L’Enlèvement d’Europe",
+"a": "Benedetto Montagna",
+"d": "vers 1515–1520",
+"u": "https://clevelandart.org/art/1930.577",
+"s": "Cleveland Museum of Art",
+"l": "CC0"
+},
+"an_leda": {
+"t": "Léda et le cygne",
+"a": "Adolphe Yvon",
+"d": "vers 1846–83",
+"u": "https://clevelandart.org/art/2015.451",
+"s": "Cleveland Museum of Art",
+"l": "CC0"
+},
+"an_danae": {
+"t": "Danaé",
+"a": "Orazio Gentileschi",
+"d": "vers 1623",
+"u": "https://clevelandart.org/art/1971.101",
+"s": "Cleveland Museum of Art",
+"l": "CC0"
+},
+"an_daphne": {
+"t": "Apollon et Daphné",
+"a": "Massimiliano Soldani",
+"d": "vers 1700",
+"u": "https://clevelandart.org/art/1992.230",
+"s": "Cleveland Museum of Art",
+"l": "CC0"
+},
+"an_adonis": {
+"t": "Vénus découvrant Adonis mort",
+"a": "Art romain",
+"d": "vers 1650",
+"u": "https://clevelandart.org/art/1965.19",
+"s": "Cleveland Museum of Art",
+"l": "CC0"
+},
+"an_acteon": {
+"t": "Plat : Diane et Actéon",
+"a": "Maestro Giorgio Andreoli",
+"d": "1522",
+"u": "https://clevelandart.org/art/1940.13",
+"s": "Cleveland Museum of Art",
+"l": "CC0"
+},
+"an_psyche": {
+"t": "L’Amour et Psyché",
+"a": "Jacques-Louis David",
+"d": "1817",
+"u": "https://clevelandart.org/art/1962.37",
+"s": "Cleveland Museum of Art",
+"l": "CC0"
+},
+"an_travaux": {
+"t": "Les Travaux d’Hercule : Hercule étouffant Antée",
+"a": "Hans Sebald Beham",
+"d": "1545",
+"u": "https://clevelandart.org/art/1923.120.10",
+"s": "Cleveland Museum of Art",
+"l": "CC0"
+},
+"an_andromede": {
+"t": "Andromède",
+"a": "Antonio Tarsia",
+"d": "vers 1720–30",
+"u": "https://clevelandart.org/art/1981.227",
+"s": "Cleveland Museum of Art",
+"l": "CC0"
+},
+"an_ariane": {
+"t": "Bacchus et Ariane (d’après Titien)",
+"a": "Henry Bone, d’après Titien",
+"d": "1808–11",
+"u": "https://clevelandart.org/art/2013.51",
+"s": "Cleveland Museum of Art",
+"l": "CC0"
+},
+"an_paris": {
+"t": "Le Jugement de Pâris",
+"a": "Joachim Anthoniz Wtewael",
+"d": "1602",
+"u": "https://clevelandart.org/art/1984.14",
+"s": "Cleveland Museum of Art",
+"l": "CC0"
+},
+"an_chevaltroie": {
+"t": "Plaque : le cheval de Troie (Énéide)",
+"a": "Maître de l’Énéide de Limoges",
+"d": "vers 1530–40",
+"u": "https://clevelandart.org/art/1974.40",
+"s": "Cleveland Museum of Art",
+"l": "CC0"
+},
+"an_laocoon": {
+"t": "Le groupe du Laocoon (Vatican)",
+"a": "Charles Soulier",
+"d": "vers 1860",
+"u": "https://clevelandart.org/art/2012.439",
+"s": "Cleveland Museum of Art",
+"l": "CC0"
+},
+"an_eneefuite": {
+"t": "Énée et sa famille fuyant Troie",
+"a": "Agostino Carracci, d’après Barocci",
+"d": "1595",
+"u": "https://clevelandart.org/art/1963.456",
+"s": "Cleveland Museum of Art",
+"l": "CC0"
+},
+"an_narcisse": {
+"t": "Narcisse",
+"a": "Gabriel Weyer",
+"d": "1re moitié du XVIIe s.",
+"u": "https://clevelandart.org/art/1988.150",
+"s": "Cleveland Museum of Art",
+"l": "CC0"
+},
+"an_icare": {
+"t": "La Chute d’Icare (d’après Giulio Romano)",
+"a": "Giulio Romano",
+"d": "après 1536",
+"u": "https://clevelandart.org/art/1992.90",
+"s": "Cleveland Museum of Art",
+"l": "CC0"
+},
+"an_promethee": {
+"t": "Prométhée",
+"a": "Pierre Roche",
+"d": "vers début du XXe s.",
+"u": "https://clevelandart.org/art/1991.254",
+"s": "Cleveland Museum of Art",
+"l": "CC0"
+},
+"an_eurydice": {
+"t": "Orphée et Eurydice",
+"a": "Jean-Honoré Fragonard",
+"d": "vers 1761",
+"u": "https://clevelandart.org/art/2009.152.a",
+"s": "Cleveland Museum of Art",
+"l": "CC0"
+},
+"an_naissvenus": {
+"t": "La Naissance de Vénus",
+"a": "Marco Dente, d’après Raphaël",
+"d": "vers 1516",
+"u": "https://clevelandart.org/art/1923.1101",
+"s": "Cleveland Museum of Art",
+"l": "CC0"
+},
+"an_bacchanale": {
+"t": "La Bacchanale",
+"a": "Daniel Hopfer, d’après Mantegna",
+"d": "vers 1490–1536",
+"u": "https://clevelandart.org/art/1925.620",
+"s": "Cleveland Museum of Art",
+"l": "CC0"
+},
+"an_festin": {
+"t": "Le Festin des dieux",
+"a": "Alessandro Vittoria",
+"d": "vers 1571–78",
+"u": "https://clevelandart.org/art/1952.464",
+"s": "Cleveland Museum of Art",
+"l": "CC0"
+},
+"an_amphore": {
+"t": "Amphore à figures noires : départ de guerriers",
+"a": "Art grec",
+"d": "vers 520–510 av. J.-C.",
+"u": "https://clevelandart.org/art/1926.241",
+"s": "Cleveland Museum of Art",
+"l": "CC0"
+},
+"an_cratere": {
+"t": "Cratère en calice : Médée sur son char",
+"a": "Peintre de Policoro",
+"d": "vers 400 av. J.-C.",
+"u": "https://clevelandart.org/art/1991.1",
+"s": "Cleveland Museum of Art",
+"l": "CC0"
+},
+"an_kylix": {
+"t": "Coupe de Siana : cavalier et guerriers",
+"a": "Art grec",
+"d": "575–550 av. J.-C.",
+"u": "https://clevelandart.org/art/1965.78",
+"s": "Cleveland Museum of Art",
+"l": "CC0"
+},
+"an_lecythe": {
+"t": "Lécythe à fond blanc : Atalante et les Éros",
+"a": "Douris",
+"d": "vers 500–490 av. J.-C.",
+"u": "https://clevelandart.org/art/1966.114",
+"s": "Cleveland Museum of Art",
+"l": "CC0"
+},
+"an_hydrie": {
+"t": "Hydrie à figures noires : quadrige, Thésée et le Minotaure",
+"a": "Peintre d’Antiménès",
+"d": "vers 520 av. J.-C.",
+"u": "https://clevelandart.org/art/1975.1",
+"s": "Cleveland Museum of Art",
+"l": "CC0"
+},
+"an_fignoires": {
+"t": "Amphore à figures noires : guerrier et char",
+"a": "Art grec",
+"d": "vers 520–510 av. J.-C.",
+"u": "https://clevelandart.org/art/1929.979",
+"s": "Cleveland Museum of Art",
+"l": "CC0"
+},
+"an_figrouges": {
+"t": "Cratère à colonnettes à figures rouges : cortège",
+"a": "Peintre du Cochon",
+"d": "vers 470–460 av. J.-C.",
+"u": "https://clevelandart.org/art/1926.549",
+"s": "Cleveland Museum of Art",
+"l": "CC0"
+},
+"an_kouros": {
+"t": "Torse de kouros",
+"a": "Art grec",
+"d": "vers 550 av. J.-C.",
+"u": "https://clevelandart.org/art/1953.125",
+"s": "Cleveland Museum of Art",
+"l": "CC0"
+},
+"an_portraitromain": {
+"t": "Portrait de l’empereur Vespasien",
+"a": "Art romain",
+"d": "64–79 apr. J.-C.",
+"u": "https://clevelandart.org/art/1929.998",
+"s": "Cleveland Museum of Art",
+"l": "CC0"
+},
+"an_sarcophage": {
+"t": "Sarcophage",
+"a": "Art romain",
+"d": "vers 100–125 apr. J.-C.",
+"u": "https://clevelandart.org/art/1928.856",
+"s": "Cleveland Museum of Art",
+"l": "CC0"
+},
+"an_stele": {
+"t": "Stèle funéraire",
+"a": "Anatolie hellénistique",
+"d": "vers 50 av. J.-C.",
+"u": "https://clevelandart.org/art/2005.52",
+"s": "Cleveland Museum of Art",
+"l": "CC0"
+},
+"an_temple": {
+"t": "Le temple de Vesta et les cascades de Tivoli",
+"a": "William Callow",
+"d": "1859",
+"u": "https://clevelandart.org/art/2011.4",
+"s": "Cleveland Museum of Art",
+"l": "CC0"
+},
+"an_arc": {
+"t": "L’arc de Constantin, Rome",
+"a": "James Anderson",
+"d": "vers 1858",
+"u": "https://clevelandart.org/art/1987.133",
+"s": "Cleveland Museum of Art",
+"l": "CC0"
+},
+"an_amphitheatre": {
+"t": "Vues de Rome : le Colisée",
+"a": "Giovanni Battista Piranesi",
+"d": "1776",
+"u": "https://clevelandart.org/art/1922.225",
+"s": "Cleveland Museum of Art",
+"l": "CC0"
+},
+"an_mosaique": {
+"t": "Mosaïque : tigresse et ses petits",
+"a": "Empire romain d’Orient",
+"d": "IVe s. apr. J.-C.",
+"u": "https://clevelandart.org/art/1987.65",
+"s": "Cleveland Museum of Art",
+"l": "CC0"
+},
+"an_monnaie": {
+"t": "Tétradrachme d’Athènes : Athéna et chouette",
+"a": "Art grec",
+"d": "449–407 av. J.-C.",
+"u": "https://clevelandart.org/art/1916.992",
+"s": "Cleveland Museum of Art",
+"l": "CC0"
+},
+"canova": {
+"t": "Terpsichore Lyran (muse de la poésie lyrique)",
+"a": "Antonio Canova",
+"d": "1816",
+"u": "https://clevelandart.org/art/1968.212",
+"s": "Cleveland Museum of Art",
+"l": "CC0"
+},
+"ar_renaissance": {
+"t": "Vue du château de Chambord",
+"a": "Israël Silvestre",
+"d": "1678",
+"u": "https://clevelandart.org/art/1950.181",
+"s": "Cleveland Museum of Art",
+"l": "CC0"
+},
+"ar_baroque": {
+"t": "La colonnade de Saint-Pierre de Rome pendant le conclave",
+"a": "Hubert Robert",
+"d": "vers 1769",
+"u": "https://clevelandart.org/art/1976.97.1",
+"s": "Cleveland Museum of Art",
+"l": "CC0"
+},
+"ar_classique": {
+"t": "Versailles, la Vénus pudique devant le château",
+"a": "Eugène Atget",
+"d": "1922–1923",
+"u": "https://clevelandart.org/art/1985.113",
+"s": "Cleveland Museum of Art",
+"l": "CC0"
+},
+"ar_fer": {
+"t": "Le Crystal Palace",
+"a": "Joseph Nash",
+"d": "vers 1850",
+"u": "https://clevelandart.org/art/1964.469",
+"s": "Cleveland Museum of Art",
+"l": "CC0"
+},
+"ar_chateaufort": {
+"t": "Le château de Kenilworth (Angleterre)",
+"a": "Adolphe Braun",
+"d": "vers 1870s",
+"u": "https://clevelandart.org/art/2021.62",
+"s": "Cleveland Museum of Art",
+"l": "CC0"
+},
+"ar_chateau": {
+"t": "Le château de Chenonceau",
+"a": "Charles Meryon",
+"d": "1856",
+"u": "https://clevelandart.org/art/1954.913",
+"s": "Cleveland Museum of Art",
+"l": "CC0"
+},
+"ar_hotelpart": {
+"t": "Portail d’hôtel particulier, rue du Regard (Paris)",
+"a": "Eugène Atget",
+"d": "1899",
+"u": "https://clevelandart.org/art/1980.35",
+"s": "Cleveland Museum of Art",
+"l": "CC0"
+},
+"ar_gratteciel": {
+"t": "Skyline (New York)",
+"a": "Edwin Kaufman",
+"d": "1926",
+"u": "https://clevelandart.org/art/1942.915",
+"s": "Cleveland Museum of Art",
+"l": "CC0"
+},
+"ar_hotelville": {
+"t": "L’hôtel de ville de La Rochelle",
+"a": "Alois Senefelder",
+"d": "vers 1803-34",
+"u": "https://clevelandart.org/art/1940.1177",
+"s": "Cleveland Museum of Art",
+"l": "CC0"
+},
+"ar_beffroi": {
+"t": "Le beffroi d’Amiens",
+"a": "Louis Haghe",
+"d": "1835",
+"u": "https://clevelandart.org/art/2010.562",
+"s": "Cleveland Museum of Art",
+"l": "CC0"
+},
+"ar_gare": {
+"t": "Pignon sud de la gare de Boulogne",
+"a": "Édouard Baldus",
+"d": "vers 1855",
+"u": "https://clevelandart.org/art/1991.306",
+"s": "Cleveland Museum of Art",
+"l": "CC0"
+},
+"ar_pont": {
+"t": "Le Pont-Neuf (Paris)",
+"a": "Auguste Louis Lepère",
+"d": "1901",
+"u": "https://clevelandart.org/art/1987.190",
+"s": "Cleveland Museum of Art",
+"l": "CC0"
+},
+"ar_cariatide": {
+"t": "Cariatide tombée portant sa pierre",
+"a": "Auguste Rodin",
+"d": "1880-81",
+"u": "https://clevelandart.org/art/1946.352",
+"s": "Cleveland Museum of Art",
+"l": "CC0"
+},
+"ar_pandebois": {
+"t": "Une rue de Rouen",
+"a": "Maxime Lalanne",
+"d": "1884",
+"u": "https://clevelandart.org/art/2006.250",
+"s": "Cleveland Museum of Art",
+"l": "CC0"
+},
+"ar_immeuble": {
+"t": "La rue Saint-Lazare à Paris",
+"a": "Camille Pissarro",
+"d": "1897",
+"u": "https://clevelandart.org/art/1987.80",
+"s": "Cleveland Museum of Art",
+"l": "CC0"
+},
+"ar_eclectisme": {
+"t": "L’Opéra de Paris et une colonne rostrale",
+"a": "Charles Marville",
+"d": "vers 1875",
+"u": "https://clevelandart.org/art/2006.6",
+"s": "Cleveland Museum of Art",
+"l": "CC0"
+},
+"ar_brique": {
+"t": "La Nouvelle Église de Delft",
+"a": "Johannes Huibert Prins",
+"d": "1793",
+"u": "https://clevelandart.org/art/2020.141",
+"s": "Cleveland Museum of Art",
+"l": "CC0"
+}
+}

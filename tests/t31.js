@@ -1,0 +1,18 @@
+const ROOT=require('path').resolve(__dirname,'..');
+const {chromium}=require('playwright');(async()=>{const b=await chromium.launch();const e=[];
+const ctx=await b.newContext({viewport:{width:390,height:900}});
+await ctx.addInitScript(()=>{const caps=[{id:'a1',f:['viergeenfant','artgothique','v_polychrome'],m:'Augustins',d:'2025-03-18',ts:1},{id:'a2',f:['koons','neopop'],m:'Guggenheim',d:'2025-03-26',ts:2}];localStorage.setItem('lar:caps',JSON.stringify(caps))});
+const p=await ctx.newPage();p.on('pageerror',x=>e.push(x.message));p.on('console',m=>{if(m.type()==='error')e.push('console:'+m.text())});
+await p.goto('file://'+ROOT+'/index.html#collection');await p.waitForTimeout(600);
+const hd=async()=>p.evaluate(()=>document.getElementById('hpts').textContent+' | '+document.getElementById('hlvl').textContent+' | '+document.getElementById('cnext').textContent);
+console.log('rel',await hd());
+await p.click('#capopen');await p.waitForTimeout(300);console.log('dlg',await p.evaluate(()=>document.getElementById('dlg').open+' '+document.getElementById('dt').textContent));
+await p.fill('#capq','Annonciation');await p.waitForTimeout(200);await p.click('#found [data-pick]');await p.waitForTimeout(200);
+await p.click('#capsave');await p.waitForTimeout(800);console.log('after save',await hd(),await p.evaluate(()=>JSON.parse(localStorage.getItem('lar:caps')).length));
+{const hh=await p.evaluate(()=>location.hash);await p.goto('file://'+ROOT+'/index.html#accueil');await p.waitForTimeout(200);await p.click('.hpar [data-trk="art"]');await p.waitForTimeout(200);await p.goto('file://'+ROOT+'/index.html'+hh);await p.waitForTimeout(300);}await p.waitForTimeout(400);console.log('art',await hd());
+await p.goto('file://'+ROOT+'/index.html#personnages');await p.waitForTimeout(300);
+await p.click('#plist .card >> nth=0');await p.waitForTimeout(300);console.log('fiche',await p.evaluate(()=>document.getElementById('dlg').open+' '+document.getElementById('dt').textContent));
+await p.keyboard.press('Escape');
+await p.goto('file://'+ROOT+'/index.html#quiz');await p.waitForTimeout(300);await p.click('[data-o] >> nth=0');await p.waitForTimeout(200);
+console.log('quiz',await p.evaluate(()=>document.querySelectorAll('[data-o]:disabled').length));
+console.log(e);await b.close()})();

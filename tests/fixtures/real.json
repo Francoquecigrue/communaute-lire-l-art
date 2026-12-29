@@ -1,0 +1,1256 @@
+[
+{
+"a": "b8a1abcd1a6916c74da4f9fc3c6da5d7",
+"d": "2025-02-01",
+"f": [
+"antoinepadoue",
+"an_travaux",
+"sebastien"
+],
+"id": "x000",
+"m": "Musée Guggenheim Bilbao",
+"s": "peinture",
+"ts": 1738400000000,
+"real": 0
+},
+{
+"a": "eaff1a098ca5996666ceab360512bd13",
+"d": "2025-02-01",
+"f": [
+"lazare",
+"thomas"
+],
+"id": "x001",
+"m": "Musée Guggenheim Bilbao",
+"s": "peinture",
+"ts": 1738403600000,
+"real": 0
+},
+{
+"a": "5c3902b38963dc6e8534f45738d048ec",
+"d": "2025-02-01",
+"f": [
+"f_polyptyque",
+"dominique"
+],
+"id": "x002",
+"m": "Musée Guggenheim Bilbao",
+"s": "peinture",
+"ts": 1738407200000,
+"real": 0
+},
+{
+"a": "ed6f0b09f165c8ce36e2f24b43000de0",
+"d": "2025-02-01",
+"f": [
+"ar_immeuble"
+],
+"id": "x003",
+"m": "Musée Guggenheim Bilbao",
+"s": "objet",
+"ts": 1738410800000,
+"real": 0
+},
+{
+"a": "459142deccea264542a00403ce80c4b0",
+"d": "2025-02-01",
+"f": [
+"artroman",
+"bosch"
+],
+"id": "x004",
+"m": "Musée Guggenheim Bilbao",
+"s": "statue",
+"ts": 1738414400000,
+"real": 0
+},
+{
+"a": "f5ff0c03bb5d7385de08caa1a0817910",
+"d": "2025-02-01",
+"f": [
+"viergeenfant",
+"antoine"
+],
+"id": "x005",
+"m": "Musée Guggenheim Bilbao",
+"s": "objet",
+"ts": 1738418000000,
+"real": 0
+},
+{
+"a": "81862fc9634f806fabf4a07c56600224",
+"d": "2025-02-01",
+"f": [
+"presentation",
+"jldavid"
+],
+"id": "x006",
+"m": "Musée Guggenheim Bilbao",
+"s": "statue",
+"ts": 1738421600000,
+"real": 0
+},
+{
+"a": "ef412ed6f1cfd99216df648647adec26",
+"d": "2025-02-01",
+"f": [
+"an_pygmalion",
+"an_arc"
+],
+"id": "x007",
+"m": "Musée Guggenheim Bilbao",
+"s": "objet",
+"ts": 1738425200000,
+"real": 0
+},
+{
+"a": "d9196ada4fcfa583e1df8af9b474c7e8",
+"d": "2025-02-02",
+"f": [
+"latour",
+"caravage"
+],
+"id": "x008",
+"m": "Musée Guggenheim Bilbao",
+"s": "objet",
+"ts": 1738428800000,
+"real": 0
+},
+{
+"a": "294c4ea3738d243a6e58d5ca49c7b59b",
+"d": "2025-02-02",
+"f": [
+"majeste",
+"an_dionysos"
+],
+"id": "x009",
+"m": "Musée Guggenheim Bilbao",
+"s": "peinture",
+"ts": 1738432400000,
+"real": 0
+},
+{
+"a": "a05885ac7671863c0bdbc23a14c15c91",
+"d": "2025-02-02",
+"f": [
+"croixautel",
+"t_fresque"
+],
+"id": "x010",
+"m": "Musée Guggenheim Bilbao",
+"s": "objet",
+"ts": 1738436000000,
+"real": 0
+},
+{
+"a": "2522d53857c49391b36cc9aa78a330a1",
+"d": "2025-02-02",
+"f": [
+"an_jason",
+"latour"
+],
+"id": "x011",
+"m": "Musée Guggenheim Bilbao",
+"s": "peinture",
+"ts": 1738439600000,
+"real": 0
+},
+{
+"a": "46bbe9e870ef55b1a1f65507a2909cb6",
+"d": "2025-02-02",
+"f": [
+"francois",
+"deploration"
+],
+"id": "x012",
+"m": "Musée Guggenheim Bilbao",
+"s": "objet",
+"ts": 1738443200000,
+"real": 0
+},
+{
+"a": "8efbc170a26a25c852175b7a96b98b5f",
+"d": "2025-02-02",
+"f": [
+"ar_fer",
+"matthieu"
+],
+"id": "x013",
+"m": "Musée Guggenheim Bilbao",
+"s": "peinture",
+"ts": 1738446800000,
+"real": 0
+},
+{
+"a": "c3e1ac3b4708d9893a973000b54a2302",
+"d": "2025-02-02",
+"f": [
+"ingres",
+"matisse"
+],
+"id": "x014",
+"m": "Musée Guggenheim Bilbao",
+"s": "peinture",
+"ts": 1738450400000,
+"real": 0
+},
+{
+"a": "0af5ac870692b534758240df4a7a0305",
+"d": "2025-02-02",
+"f": [
+"blaise",
+"incredulite"
+],
+"id": "x015",
+"m": "Musée Guggenheim Bilbao",
+"s": "statue",
+"ts": 1738454000000,
+"real": 0
+},
+{
+"a": "53be4721f5b9e1f5acdac615bc20f626",
+"d": "2025-02-03",
+"f": [
+"ar_fer"
+],
+"id": "x016",
+"m": "Musée du Louvre",
+"s": "statue",
+"ts": 1738457600000,
+"real": 0
+},
+{
+"a": "c676176a272515cdf74c381652595daf",
+"d": "2025-02-03",
+"f": [
+"gregoire",
+"nicolas",
+"f_tondo"
+],
+"id": "x017",
+"m": "Musée du Louvre",
+"s": "objet",
+"ts": 1738461200000,
+"real": 0
+},
+{
+"a": "9e2387a54b1cef3913e7d611d163b764",
+"d": "2025-02-03",
+"f": [
+"elisabeth",
+"an_arc"
+],
+"id": "x018",
+"m": "Musée du Louvre",
+"s": "peinture",
+"ts": 1738464800000,
+"real": 0
+},
+{
+"a": "f6396ae3994b971761b2ceba40031ad6",
+"d": "2025-02-03",
+"f": [
+"matisse",
+"georges"
+],
+"id": "x019",
+"m": "Musée du Louvre",
+"s": "peinture",
+"ts": 1738468400000,
+"real": 0
+},
+{
+"a": "2b68beef746ccfcd0b77d43a5d02db43",
+"d": "2025-02-03",
+"f": [
+"renaissancenord",
+"marie"
+],
+"id": "x020",
+"m": "Musée du Louvre",
+"s": "statue",
+"ts": 1738472000000,
+"real": 0
+},
+{
+"a": "18dbb0c1924aecbe4a53583bff478895",
+"d": "2025-02-03",
+"f": [
+"catherinesienne",
+"romain",
+"sacrifice"
+],
+"id": "x021",
+"m": "Musée du Louvre",
+"s": "peinture",
+"ts": 1738475600000,
+"real": 0
+},
+{
+"a": "2b2df98dbcb3fd500e2637300fecf10e",
+"d": "2025-02-03",
+"f": [
+"an_lecythe",
+"fournaise"
+],
+"id": "x022",
+"m": "Musée du Louvre",
+"s": "objet",
+"ts": 1738479200000,
+"real": 0
+},
+{
+"a": "52496e1e3fc24ec0952989c17d9c649a",
+"d": "2025-02-03",
+"f": [
+"ingres"
+],
+"id": "x023",
+"m": "Musée du Louvre",
+"s": "objet",
+"ts": 1738482800000,
+"real": 0
+},
+{
+"a": "68c946b0ff353728c6173d944afbfae4",
+"d": "2025-02-04",
+"f": [
+"monet",
+"an_hydrie"
+],
+"id": "x024",
+"m": "Musée du Louvre",
+"s": "peinture",
+"ts": 1738486400000,
+"real": 0
+},
+{
+"a": "0970425b7defb12b691e8e3b70562073",
+"d": "2025-02-04",
+"f": [
+"vangogh",
+"elisabeth"
+],
+"id": "x025",
+"m": "Musée du Louvre",
+"s": "peinture",
+"ts": 1738490000000,
+"real": 0
+},
+{
+"a": "d4bf81156d86b88de3a9312ca5be57d9",
+"d": "2025-02-04",
+"f": [
+"manierisme",
+"catherine"
+],
+"id": "x026",
+"m": "Musée du Louvre",
+"s": "peinture",
+"ts": 1738493600000,
+"real": 0
+},
+{
+"a": "3e0d36b740ddfed8411ff179096c1dbb",
+"d": "2025-02-04",
+"f": [
+"innocents",
+"pere"
+],
+"id": "x027",
+"m": "Musée du Louvre",
+"s": "statue",
+"ts": 1738497200000,
+"real": 0
+},
+{
+"a": "53341f5b2446913842fdef77dea5486a",
+"d": "2025-02-04",
+"f": [
+"elgreco"
+],
+"id": "x028",
+"m": "Musée du Louvre",
+"s": "objet",
+"ts": 1738500800000,
+"real": 0
+},
+{
+"a": "6728858191d8731efd960ad61dea4671",
+"d": "2025-02-04",
+"f": [
+"labyrinthe"
+],
+"id": "x029",
+"m": "Musée du Louvre",
+"s": "statue",
+"ts": 1738504400000,
+"real": 0
+},
+{
+"a": "ee0fbdfd35fef00d6e1b879317c8dbfc",
+"d": "2025-02-04",
+"f": [
+"an_paris",
+"chemincroix"
+],
+"id": "x030",
+"m": "Musée du Louvre",
+"s": "objet",
+"ts": 1738508000000,
+"real": 0
+},
+{
+"a": "a47a7b5ee6941cdfccac565778a277a8",
+"d": "2025-02-04",
+"f": [
+"flagellation",
+"vangogh"
+],
+"id": "x031",
+"m": "Musée du Louvre",
+"s": "objet",
+"ts": 1738511600000,
+"real": 0
+},
+{
+"a": "af9b1084cd285f3ba79c875d3719d668",
+"d": "2025-02-05",
+"f": [
+"an_centaure",
+"etienne"
+],
+"id": "x032",
+"m": "Basilique Saint-Sernin",
+"s": "statue",
+"ts": 1738515200000,
+"real": 0
+},
+{
+"a": "47b3626cf8993ddedbcdd557130a9adb",
+"d": "2025-02-05",
+"f": [
+"an_danae",
+"munch"
+],
+"id": "x033",
+"m": "Basilique Saint-Sernin",
+"s": "objet",
+"ts": 1738518800000,
+"real": 0
+},
+{
+"a": "44fa1f36f7f1e857c44e554020ac8ad8",
+"d": "2025-02-05",
+"f": [
+"nicolas"
+],
+"id": "x034",
+"m": "Basilique Saint-Sernin",
+"s": "peinture",
+"ts": 1738522400000,
+"real": 0
+},
+{
+"a": "91b77af576ee7876a29bcc45b0171de1",
+"d": "2025-02-05",
+"f": [
+"predelle",
+"t_huile",
+"jude"
+],
+"id": "x035",
+"m": "Basilique Saint-Sernin",
+"s": "peinture",
+"ts": 1738526000000,
+"real": 0
+},
+{
+"a": "ec1fea7f3610e45100d68048cc4a9885",
+"d": "2025-02-05",
+"f": [
+"cana",
+"hokusai"
+],
+"id": "x036",
+"m": "Basilique Saint-Sernin",
+"s": "statue",
+"ts": 1738529600000,
+"real": 0
+},
+{
+"a": "c50f9b0fcf53cb2565520b8f1daaf702",
+"d": "2025-02-05",
+"f": [
+"rococo",
+"vitrail",
+"augustin"
+],
+"id": "x037",
+"m": "Basilique Saint-Sernin",
+"s": "peinture",
+"ts": 1738533200000,
+"real": 0
+},
+{
+"a": "54a506fe9bb81a4fabe63b1429726010",
+"d": "2025-02-05",
+"f": [
+"barthelemy",
+"salome",
+"an_fignoires"
+],
+"id": "x038",
+"m": "Basilique Saint-Sernin",
+"s": "peinture",
+"ts": 1738536800000,
+"real": 0
+},
+{
+"a": "1ce8180998304a24b207809308c03a19",
+"d": "2025-02-05",
+"f": [
+"hauterenaissance",
+"resurrection",
+"lourdes"
+],
+"id": "x039",
+"m": "Basilique Saint-Sernin",
+"s": "objet",
+"ts": 1738540400000,
+"real": 0
+},
+{
+"a": "5cd15df00a97a27d2385e347c62c4239",
+"d": "2025-02-06",
+"f": [
+"d_tailledouce"
+],
+"id": "x040",
+"m": "Basilique Saint-Sernin",
+"s": "objet",
+"ts": 1738544000000,
+"real": 0
+},
+{
+"a": "d672c8b84c04286902b37cf9e7b06b43",
+"d": "2025-02-06",
+"f": [
+"chapelle",
+"serpentairain"
+],
+"id": "x041",
+"m": "Basilique Saint-Sernin",
+"s": "peinture",
+"ts": 1738547600000,
+"real": 0
+},
+{
+"a": "61939295742a41bb8b1add60f5b9e8e7",
+"d": "2025-02-06",
+"f": [
+"ar_arcs",
+"an_apollon"
+],
+"id": "x042",
+"m": "Basilique Saint-Sernin",
+"s": "statue",
+"ts": 1738551200000,
+"real": 0
+},
+{
+"a": "db0063007c9539a1c23aed933bd3cd5a",
+"d": "2025-02-06",
+"f": [
+"an_eros",
+"an_orphee",
+"sacrifice"
+],
+"id": "x043",
+"m": "Basilique Saint-Sernin",
+"s": "objet",
+"ts": 1738554800000,
+"real": 0
+},
+{
+"a": "833189cb5daa78bce2a5d4ffcc60e673",
+"d": "2025-02-06",
+"f": [
+"vermeer",
+"bapteme",
+"ar_cariatide"
+],
+"id": "x044",
+"m": "Basilique Saint-Sernin",
+"s": "statue",
+"ts": 1738558400000,
+"real": 0
+},
+{
+"a": "f0d2c0c5e19e82c4a0eb6fc11121879a",
+"d": "2025-02-06",
+"f": [
+"christ",
+"cathedrale"
+],
+"id": "x045",
+"m": "Basilique Saint-Sernin",
+"s": "statue",
+"ts": 1738562000000,
+"real": 0
+},
+{
+"a": "8eec2b7acc6097601e408d4e6c26a143",
+"d": "2025-02-06",
+"f": [
+"crosse",
+"pierre"
+],
+"id": "x046",
+"m": "Basilique Saint-Sernin",
+"s": "peinture",
+"ts": 1738565600000,
+"real": 0
+},
+{
+"a": "5399187b2638fb22b4ebf26a2d2555df",
+"d": "2025-02-06",
+"f": [
+"ar_gare",
+"an_centaure",
+"an_dionysos"
+],
+"id": "x047",
+"m": "Basilique Saint-Sernin",
+"s": "objet",
+"ts": 1738569200000,
+"real": 0
+},
+{
+"a": "b5e41861013fc16de77148e5f9485e49",
+"d": "2025-02-07",
+"f": [
+"sorolla",
+"luc"
+],
+"id": "x048",
+"m": "Musée du Prado",
+"s": "statue",
+"ts": 1738572800000,
+"real": 0
+},
+{
+"a": "7c8bb3da1c5fec718b81be4a1ef6c403",
+"d": "2025-02-07",
+"f": [
+"barthelemy",
+"serpentairain",
+"esprit"
+],
+"id": "x049",
+"m": "Musée du Prado",
+"s": "peinture",
+"ts": 1738576400000,
+"real": 0
+},
+{
+"a": "5b56a0604b1f9ac5d8fa5aa16942e300",
+"d": "2025-02-07",
+"f": [
+"coupole",
+"judas"
+],
+"id": "x050",
+"m": "Musée du Prado",
+"s": "objet",
+"ts": 1738580000000,
+"real": 0
+},
+{
+"a": "9c0a7a5d0d8c202bad3e65b8006eeb6f",
+"d": "2025-02-07",
+"f": [
+"christcroix",
+"autelport"
+],
+"id": "x051",
+"m": "Musée du Prado",
+"s": "objet",
+"ts": 1738583600000,
+"real": 0
+},
+{
+"a": "81b48a3ade16309eefcdfc394e3f1ad0",
+"d": "2025-02-07",
+"f": [
+"mages",
+"an_leda",
+"esther"
+],
+"id": "x052",
+"m": "Musée du Prado",
+"s": "statue",
+"ts": 1738587200000,
+"real": 0
+},
+{
+"a": "98dac428c5630494406f29f62402ca31",
+"d": "2025-02-07",
+"f": [
+"chasse",
+"artgothique"
+],
+"id": "x053",
+"m": "Musée du Prado",
+"s": "peinture",
+"ts": 1738590800000,
+"real": 0
+},
+{
+"a": "24d9236f9b09f6d11522a8d26ef34cd1",
+"d": "2025-02-07",
+"f": [
+"elie",
+"crosse"
+],
+"id": "x054",
+"m": "Musée du Prado",
+"s": "peinture",
+"ts": 1738594400000,
+"real": 0
+},
+{
+"a": "acca9dfb59b67dfdcb3cb2ee93739671",
+"d": "2025-02-07",
+"f": [
+"an_orphee"
+],
+"id": "x055",
+"m": "Musée du Prado",
+"s": "statue",
+"ts": 1738598000000,
+"real": 0
+},
+{
+"a": "2dff38dae77f3fbfefaa0591a54b6eeb",
+"d": "2025-02-08",
+"f": [
+"an_sirenesu",
+"crosse"
+],
+"id": "x056",
+"m": "Musée du Prado",
+"s": "statue",
+"ts": 1738601600000,
+"real": 0
+},
+{
+"a": "05ee8f05e21eeb014cf2d1e42cb41459",
+"d": "2025-02-08",
+"f": [
+"couronnement"
+],
+"id": "x057",
+"m": "Musée du Prado",
+"s": "peinture",
+"ts": 1738605200000,
+"real": 0
+},
+{
+"a": "d019eefdcea7f1c55be8b1f6cd152ea6",
+"d": "2025-02-08",
+"f": [
+"watteau"
+],
+"id": "x058",
+"m": "Musée du Prado",
+"s": "peinture",
+"ts": 1738608800000,
+"real": 0
+},
+{
+"a": "a937cb4d7ec81eaafcae7b91958c1623",
+"d": "2025-02-08",
+"f": [
+"ar_pilastre"
+],
+"id": "x059",
+"m": "Musée du Prado",
+"s": "peinture",
+"ts": 1738612400000,
+"real": 0
+},
+{
+"a": "ace6c9377aa84ee9a6cc60e92c09926a",
+"d": "2025-02-08",
+"f": [
+"an_leda",
+"enluminure"
+],
+"id": "x060",
+"m": "Musée du Prado",
+"s": "objet",
+"ts": 1738616000000,
+"real": 0
+},
+{
+"a": "b010fec0ed85ba7ada4f70854d889098",
+"d": "2025-02-08",
+"f": [
+"chaire",
+"ar_brique",
+"sanzio"
+],
+"id": "x061",
+"m": "Musée du Prado",
+"s": "objet",
+"ts": 1738619600000,
+"real": 0
+},
+{
+"a": "3af96fde5e1c29694f46f6b4389b497c",
+"d": "2025-02-08",
+"f": [
+"an_pegase",
+"yves"
+],
+"id": "x062",
+"m": "Musée du Prado",
+"s": "objet",
+"ts": 1738623200000,
+"real": 0
+},
+{
+"a": "cd879bb1e62607b873aeaa7eff174aee",
+"d": "2025-02-08",
+"f": [
+"noe",
+"v_taille",
+"transfiguration"
+],
+"id": "x063",
+"m": "Musée du Prado",
+"s": "statue",
+"ts": 1738626800000,
+"real": 0
+},
+{
+"a": "968ffab6695c49807033d01d48a53be3",
+"d": "2025-02-09",
+"f": [
+"saba"
+],
+"id": "x064",
+"m": "Cathédrale de Lisbonne (Sé)",
+"s": "peinture",
+"ts": 1738630400000,
+"real": 0
+},
+{
+"a": "b17b697975628df38a4a672de5babcb8",
+"d": "2025-02-09",
+"f": [
+"t_huile",
+"cecile"
+],
+"id": "x065",
+"m": "Cathédrale de Lisbonne (Sé)",
+"s": "objet",
+"ts": 1738634000000,
+"real": 0
+},
+{
+"a": "1155dcc082e4fbb227f30f300725fb0b",
+"d": "2025-02-09",
+"f": [
+"apolline",
+"impressionnisme",
+"turner"
+],
+"id": "x066",
+"m": "Cathédrale de Lisbonne (Sé)",
+"s": "statue",
+"ts": 1738637600000,
+"real": 0
+},
+{
+"a": "4205e550c16ca0e317620383e90669df",
+"d": "2025-02-09",
+"f": [
+"rococo",
+"ciboire",
+"monet"
+],
+"id": "x067",
+"m": "Cathédrale de Lisbonne (Sé)",
+"s": "objet",
+"ts": 1738641200000,
+"real": 0
+},
+{
+"a": "ec8b43822612f9b510f836f1c725b20c",
+"d": "2025-02-09",
+"f": [
+"samson",
+"vigeelebrun"
+],
+"id": "x068",
+"m": "Cathédrale de Lisbonne (Sé)",
+"s": "peinture",
+"ts": 1738644800000,
+"real": 0
+},
+{
+"a": "65dd409a29cf50740c009fddf2ab6e3f",
+"d": "2025-02-09",
+"f": [
+"gisant",
+"couronnement"
+],
+"id": "x069",
+"m": "Cathédrale de Lisbonne (Sé)",
+"s": "peinture",
+"ts": 1738648400000,
+"real": 0
+},
+{
+"a": "349ae3a218c56efac055bbbe28533065",
+"d": "2025-02-09",
+"f": [
+"an_bacchanale"
+],
+"id": "x070",
+"m": "Cathédrale de Lisbonne (Sé)",
+"s": "peinture",
+"ts": 1738652000000,
+"real": 0
+},
+{
+"a": "e0f39e520fae84924547e7651f2c66dc",
+"d": "2025-02-09",
+"f": [
+"hokusai",
+"tabernacle"
+],
+"id": "x071",
+"m": "Cathédrale de Lisbonne (Sé)",
+"s": "objet",
+"ts": 1738655600000,
+"real": 0
+},
+{
+"a": "a7b9d5ab2631c786bb3835092c1d71a8",
+"d": "2025-02-10",
+"f": [
+"chasuble",
+"an_graces",
+"pieta"
+],
+"id": "x072",
+"m": "Cathédrale de Lisbonne (Sé)",
+"s": "peinture",
+"ts": 1738659200000,
+"real": 0
+},
+{
+"a": "00aa4578b19a61885d4350878f596754",
+"d": "2025-02-10",
+"f": [
+"dormition",
+"nativite"
+],
+"id": "x073",
+"m": "Cathédrale de Lisbonne (Sé)",
+"s": "peinture",
+"ts": 1738662800000,
+"real": 0
+},
+{
+"a": "7bf3fdd24c517dedd826608b370de6ed",
+"d": "2025-02-10",
+"f": [
+"v_rondebosse"
+],
+"id": "x074",
+"m": "Cathédrale de Lisbonne (Sé)",
+"s": "peinture",
+"ts": 1738666400000,
+"real": 0
+},
+{
+"a": "418dd631e3c0a00ddff1c6ca29d58ae0",
+"d": "2025-02-10",
+"f": [
+"an_pegase",
+"g_allegorie",
+"creche"
+],
+"id": "x075",
+"m": "Cathédrale de Lisbonne (Sé)",
+"s": "statue",
+"ts": 1738670000000,
+"real": 0
+},
+{
+"a": "0fda0caa6305b03b2b96664d54137809",
+"d": "2025-02-10",
+"f": [
+"neogothique",
+"stsernin",
+"crucifixion"
+],
+"id": "x076",
+"m": "Cathédrale de Lisbonne (Sé)",
+"s": "peinture",
+"ts": 1738673600000,
+"real": 0
+},
+{
+"a": "270b1920ca1a5205f5c8bf794dd2c995",
+"d": "2025-02-10",
+"f": [
+"bergers"
+],
+"id": "x077",
+"m": "Cathédrale de Lisbonne (Sé)",
+"s": "peinture",
+"ts": 1738677200000,
+"real": 0
+},
+{
+"a": "03efb5b5d2ca2f479bfdd7a0d93d1e6b",
+"d": "2025-02-10",
+"f": [
+"pere",
+"d_litho"
+],
+"id": "x078",
+"m": "Cathédrale de Lisbonne (Sé)",
+"s": "peinture",
+"ts": 1738680800000,
+"real": 0
+},
+{
+"a": "8840cc2cb7f26d90e9388e6f7a093fcf",
+"d": "2025-02-10",
+"f": [
+"couronne",
+"madeleine"
+],
+"id": "x079",
+"m": "Cathédrale de Lisbonne (Sé)",
+"s": "objet",
+"ts": 1738684400000,
+"real": 0
+},
+{
+"a": "aefe694debd5b306de9b7ed9b4da712a",
+"d": "2025-02-11",
+"f": [
+"an_paris",
+"philippe",
+"dominique"
+],
+"id": "x080",
+"m": "Musée d’Orsay",
+"s": "objet",
+"ts": 1738688000000,
+"real": 0
+},
+{
+"a": "7993ac511b6effd8301dc70e96548254",
+"d": "2025-02-11",
+"f": [
+"majeste",
+"luc"
+],
+"id": "x081",
+"m": "Musée d’Orsay",
+"s": "statue",
+"ts": 1738691600000,
+"real": 0
+},
+{
+"a": "d219969f0987a19dbcf2e66899a036a7",
+"d": "2025-02-11",
+"f": [
+"an_enee",
+"an_hermes"
+],
+"id": "x082",
+"m": "Musée d’Orsay",
+"s": "objet",
+"ts": 1738695200000,
+"real": 0
+},
+{
+"a": "e54902a9c8ca32874eb13e88974dff0e",
+"d": "2025-02-11",
+"f": [
+"yves",
+"deposition",
+"an_centaure"
+],
+"id": "x083",
+"m": "Musée d’Orsay",
+"s": "peinture",
+"ts": 1738698800000,
+"real": 0
+},
+{
+"a": "50e7b0e1e4a8765d3c6cc868e4414ee7",
+"d": "2025-02-11",
+"f": [
+"an_zeus"
+],
+"id": "x084",
+"m": "Musée d’Orsay",
+"s": "objet",
+"ts": 1738702400000,
+"real": 0
+},
+{
+"a": "86ef8378528571389acc664d09ca2aa8",
+"d": "2025-02-11",
+"f": [
+"artbaroque",
+"gothique",
+"an_temple"
+],
+"id": "x085",
+"m": "Musée d’Orsay",
+"s": "objet",
+"ts": 1738706000000,
+"real": 0
+},
+{
+"a": "8baf4fff84e591e57f8288ed0b0c4895",
+"d": "2025-02-11",
+"f": [
+"fraangelico",
+"marchands"
+],
+"id": "x086",
+"m": "Musée d’Orsay",
+"s": "objet",
+"ts": 1738709600000,
+"real": 0
+},
+{
+"a": "9a0a2dfcc8161be5561dc2b21243a0d2",
+"d": "2025-02-11",
+"f": [
+"siecledor",
+"bonnat"
+],
+"id": "x087",
+"m": "Musée d’Orsay",
+"s": "peinture",
+"ts": 1738713200000,
+"real": 0
+},
+{
+"a": "d3a1a0e7e3855179fa80137481ef1c07",
+"d": "2025-02-12",
+"f": [
+"fonts"
+],
+"id": "x088",
+"m": "Musée d’Orsay",
+"s": "peinture",
+"ts": 1738716800000,
+"real": 0
+},
+{
+"a": "f4579f329f4c1d39463355089f94a808",
+"d": "2025-02-12",
+"f": [
+"ribera"
+],
+"id": "x089",
+"m": "Musée d’Orsay",
+"s": "peinture",
+"ts": 1738720400000,
+"real": 0
+},
+{
+"a": "2515c174b29b35197a638e1d02b08fb3",
+"d": "2025-02-12",
+"f": [
+"an_promethee",
+"daniel"
+],
+"id": "x090",
+"m": "Musée d’Orsay",
+"s": "objet",
+"ts": 1738724000000,
+"real": 0
+},
+{
+"a": "fb8930dbd0dff051584f878fbf969bfc",
+"d": "2025-02-12",
+"f": [
+"bapteme",
+"cecile"
+],
+"id": "x091",
+"m": "Musée d’Orsay",
+"s": "objet",
+"ts": 1738727600000,
+"real": 0
+},
+{
+"a": "2c40e27008b6f794671295339ad492ff",
+"d": "2025-02-12",
+"f": [
+"deluge",
+"jerome",
+"thorvaldsen"
+],
+"id": "x092",
+"m": "Musée d’Orsay",
+"s": "objet",
+"ts": 1738731200000,
+"real": 0
+},
+{
+"a": "8f5240e64c7c5262824923d8dcdc3f58",
+"d": "2025-02-12",
+"f": [
+"ar_arcs",
+"catherinesienne"
+],
+"id": "x093",
+"m": "Musée d’Orsay",
+"s": "objet",
+"ts": 1738734800000,
+"real": 0
+},
+{
+"a": "2cc43ab052646e876ff994fcb4108c78",
+"d": "2025-02-12",
+"f": [
+"gisant",
+"antoinepadoue"
+],
+"id": "x094",
+"m": "Musée d’Orsay",
+"s": "statue",
+"ts": 1738738400000,
+"real": 0
+},
+{
+"a": "54d37a3d46a4565ff8c42f8dee8c9bb3",
+"d": "2025-02-12",
+"f": [
+"cubisme",
+"an_satyre",
+"realisme"
+],
+"id": "x095",
+"m": "Musée d’Orsay",
+"s": "statue",
+"ts": 1738742000000,
+"real": 0
+}
+]

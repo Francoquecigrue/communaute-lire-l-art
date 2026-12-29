@@ -1,0 +1,16 @@
+const ROOT=require('path').resolve(__dirname,'..');
+const PLK=async(p,v)=>{await p.focus('.plw [data-pc="'+(v[0]==='c'?'c':'k')+'"]');await p.click('.plw .plo[data-pv="'+v+'"]')};
+const {chromium}=require('playwright');const fs=require('fs');(async()=>{const b=await chromium.launch();const e=[];const U='file://'+ROOT+'/index.html';
+const p=await (await b.newContext({viewport:{width:360,height:740}})).newPage();p.setDefaultTimeout(6000);p.on('pageerror',x=>e.push(x.message));
+const img='data:image/jpeg;base64,'+fs.readFileSync(ROOT+'/img/monet.jpg').toString('base64');
+await p.addInitScript(img=>{if(localStorage.getItem('lar:caps'))return;const c=[0,1,2,3,4].map(i=>({id:'k'+i,f:i?['degas']:['turner','t_huile'],d:'2025-03-20',m:'Musée Bonnat Helleu',ts:i,...(i?{}:{o:'Faux titre',s:'sculpture',nt:'ma note',ms:'Abstraite',fav:true})}));c.forEach(k=>localStorage.setItem('lar:th:'+k.id,JSON.stringify(img)));localStorage.setItem('lar:caps',JSON.stringify(c))},img);
+const k0=()=>p.evaluate(()=>JSON.parse(localStorage.getItem('lar:caps')).find(c=>c.id==='k0'));
+await p.goto(U+'#collection');await p.waitForTimeout(300);await p.click('#ccaps [data-pho="k0"]');await p.click('[data-fix]');await p.waitForTimeout(150);await p.screenshot({path:'f1.png'});console.log('scroll',await p.evaluate(()=>document.querySelector('#dlg').scrollTop+document.querySelector('#db').scrollTop));
+await p.click('[data-unpick="turner"]');await p.click('#fixback');console.log('annuler', (await k0()).f, await p.innerText('#dt'));
+await p.click('[data-fix]');await p.click('[data-unpick="turner"]');await p.click('[data-unpick="t_huile"]');console.log('vide bloque',await p.isDisabled('#fixsave'));
+await p.fill('#capq','monet');await p.click('#found [data-pick="monet"]');await p.click('[data-fixo]');await p.click('#sups [data-sup="peinture"]');await p.fill('#fixd','2025-03-19');await p.dispatchEvent('#fixd','change');
+await p.screenshot({path:'f2.png'});await p.click('#fixsave');await p.waitForTimeout(300);console.log('corrigee',JSON.stringify(await k0()),await p.innerText('#dt'),await p.innerText('#dk'));await p.screenshot({path:'f3.png'});console.log('scroll',await p.evaluate(()=>document.querySelector('#dlg').scrollTop));
+await p.click('[data-fix]');console.log('selects lieu',await p.$$eval('.plw [data-pc]',s=>s.map(x=>x.dataset.pc+':'+x.value)));await PLK(p,'c:Bruxelles');await PLK(p,'k:kanal').catch(x=>console.log(x.message.slice(0,200)));await p.click('#fixsave');await p.waitForTimeout(300);console.log('lieu',(await k0()).m,'nb',await p.evaluate(()=>JSON.parse(localStorage.getItem('lar:caps')).length));
+await p.click('#dx');await p.goto(U+'#quiz');await p.waitForTimeout(300);await p.click('.opt');await p.click('#fb [data-fix]');console.log('depuis quiz',await p.innerText('#dt'),'larg',await p.evaluate(()=>document.documentElement.scrollWidth));await p.click('#dx');
+await p.click('#qnext');await p.click('#nav a[href="#collection"], #pnav a[href="#collection"]').catch(()=>{});await p.evaluate(()=>document.querySelector('#capopen').click());console.log('ajout normal ok',await p.innerText('#dt'),await p.isVisible('#capsave'));
+console.log(e);await b.close()})();

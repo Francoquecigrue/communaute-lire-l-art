@@ -1,0 +1,11 @@
+const ROOT=require('path').resolve(__dirname,'..');
+const {chromium}=require('playwright');(async()=>{const b=await chromium.launch();
+const ctx=await b.newContext({viewport:{width:390,height:844}});
+await ctx.addInitScript(()=>{const caps=[{id:'a1',f:['eloi','pierre'],m:'Daurade',d:'2025-03-18',ts:1}];localStorage.setItem('lar:caps',JSON.stringify(caps));localStorage.setItem('lar:trk',JSON.stringify('rel'));localStorage.setItem('lar:trk2','1')});
+const p=await ctx.newPage();const e=[];p.on('pageerror',x=>e.push(x.message));
+await p.goto('file://'+ROOT+'/index.html#badges');await p.waitForTimeout(600);
+await p.click('[data-badge="cor"]');await p.waitForTimeout(300);
+console.log(await p.evaluate(()=>[...document.querySelectorAll('#bdet h4')].map(h=>h.textContent+':'+h.nextElementSibling.children.length).join(' / ')));
+await p.click('[data-pg="p|Patrons des métiers"]');await p.waitForTimeout(300);await p.evaluate(()=>document.querySelector('.pdet').scrollIntoView({block:'center'}));await p.screenshot({path:'k27_prog.png'});console.log(await p.evaluate(()=>document.querySelector('.pdet').innerText.slice(0,200)));
+console.log(await p.evaluate(()=>document.querySelector('#cprog').innerText.slice(0,300)));
+console.log(e);await b.close()})();

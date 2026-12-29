@@ -1,0 +1,25 @@
+const ROOT=require('path').resolve(__dirname,'..');
+const {chromium}=require('playwright');const fs=require('fs');(async()=>{const b=await chromium.launch();const e=[];const D='absent/',R=ROOT+'';
+const caps=JSON.parse(fs.readFileSync('real.json')).map(x=>({...x,u:'/fake/'+x.a}));
+const p=await (await b.newContext({viewport:{width:360,height:780}})).newPage();p.setDefaultTimeout(6000);p.on('pageerror',x=>e.push(x.message));const ok=(n,v)=>{console.log((v?'ok ':'ECHEC ')+n);if(!v)e.push(n)};
+await p.route('https://x.test/**',r=>{const u=new URL(r.request().url()).pathname;if(u==='/')return r.fulfill({contentType:'text/html; charset=utf-8',body:fs.readFileSync(R+'/index.html')});let f=R+u;if(u.startsWith('/fake/')){f=D+u.slice(6)+'.zip';if(!fs.existsSync(f))f=R+'/img/monet.jpg'}r.fulfill(fs.existsSync(f)?{contentType:f.endsWith('.js')?'text/javascript':'image/jpeg',body:fs.readFileSync(f)}:{status:404,body:''})});
+await p.addInitScript(c=>{if(!localStorage.getItem('lar:caps'))localStorage.setItem('lar:caps',JSON.stringify(c))},caps);
+await p.goto('https://x.test/#quiz');await p.waitForTimeout(400);
+const seen=new Set();let good=0,det=0;
+const play=async n=>{for(let i=0;i<n;i++){const r=await p.evaluate(i=>{const k=document.querySelector('.qk').textContent,key=k+document.querySelector('.qq').textContent+(document.querySelector('.qimg')?.src||'')+[...document.querySelectorAll('.opt')].map(x=>x.textContent).sort();document.querySelectorAll('.opt')[i%4].click();return [k,key,!document.querySelector('.opt.ko'),document.querySelector('#score').innerText,document.querySelector('#qnext').textContent]},i);if(r[0]==='Détail')det++;if(r[2])good++;if(i===n-1)console.log(r[3],'|',r[4]);if(i<n-1||n===20||n===13)await p.click('#qnext')}};
+await play(7);await p.screenshot({path:'d0.png'});await p.click('#qlist');ok('liste en cours',await p.locator('.qr').count()===7&&await p.isVisible('#qback'));await p.click('#qback');
+await p.reload();await p.waitForTimeout(400);ok('reprise après rechargement',(await p.innerText('#score')).startsWith('8 / 20'));
+await p.selectOption('#qven','guggenheim');ok('filtre sans perte',(await p.innerText('#score')).startsWith('8 / 20'));
+await play(13);ok('fin à 20',await p.locator('.qr').count()===20&&await p.isVisible('#qnew'));ok('score',(await p.innerText('#score')).startsWith(good+' / 20'));ok('aucun détail',det===0);
+await p.screenshot({path:'d1.png'});await p.click('#qerr');ok('erreurs',await p.locator('.qr').count()===20-good);
+await p.click('.qr summary');await p.waitForTimeout(200);await p.screenshot({path:'d2.png'});await p.click('#qerr');
+const i=await p.evaluate(()=>[...document.querySelectorAll('.qr')].findIndex(x=>x.querySelector('.opts.pics')&&x.querySelector('.ko')));if(i>=0){await p.click(`.qr >> nth=${i} >> summary`);await p.locator('.qr').nth(i).scrollIntoViewIfNeeded();await p.waitForTimeout(300);await p.screenshot({path:'d3.png'})}
+ok('images ok',await p.evaluate(()=>!document.querySelector('.qr .ph')));ok('largeur',await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));console.log('taille',await p.evaluate(()=>localStorage.getItem('lar:qr').length));
+await p.reload();await p.waitForTimeout(400);ok('résultat gardé',await p.locator('.qr').count()===20);
+await p.evaluate(()=>scrollTo(0,0));await p.click('#qnew');ok('nouveau',(await p.innerText('#score')).startsWith('1 / 20'));
+const g1=good;await p.click('[data-qm="all"]');await play(20);ok('fin toutes fiches',await p.locator('.qr').count()===20);await p.screenshot({path:'d4.png'});
+await p.click('#qnew');ok('lien historique',await p.isVisible('#qhist'));await p.click('#qhist');ok('2 parties',await p.locator('.qhr').count()===2);await p.screenshot({path:'d5.png'});
+await p.click('.qhr >> nth=1');ok('ancienne partie',await p.locator('.qr').count()===20&&(await p.innerText('#score')).startsWith(g1+' / 20'));await p.click('#qerr');ok('erreurs anciennes',await p.locator('.qr').count()===20-g1);await p.screenshot({path:'d6.png'});
+await p.click('#qback');ok('reprise',(await p.innerText('#score')).startsWith('1 / 20'));
+await p.evaluate(()=>{const h=JSON.parse(localStorage.getItem('lar:qhist'));localStorage.setItem('lar:qr',JSON.stringify(h[0].r));localStorage.removeItem('lar:qhist');localStorage.removeItem('lar:qarch')});await p.reload();await p.waitForTimeout(400);await p.click('#qhist');ok('dernier quiz existant repris',await p.locator('.qhr').count()===1);await p.reload();await p.waitForTimeout(300);await p.click('#qhist');ok('pas de doublon',await p.locator('.qhr').count()===1);
+console.log(e);await b.close();process.exit(e.length?1:0)})();

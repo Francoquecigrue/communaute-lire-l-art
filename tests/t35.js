@@ -1,0 +1,12 @@
+const ROOT=require('path').resolve(__dirname,'..');
+const {chromium}=require('playwright');(async()=>{const b=await chromium.launch();const e=[];
+const ctx=await b.newContext({viewport:{width:390,height:844}});
+await ctx.addInitScript(()=>{const col={onSnapshot:(ok,err)=>{setTimeout(()=>ok({metadata:{fromCache:false},empty:true,docs:[]}),50);return()=>{}},doc:()=>({set:()=>Promise.reject({code:'permission-denied',message:'denied'}),get:()=>Promise.reject({code:'permission-denied'})}),where(){return this},orderBy(){return this},limit(){return this}};
+window.claude={use:async n=>n==='db'?{collection:()=>col,doc:()=>col.doc()}:n==='user'?{id:async()=>'u_test'}:null}});
+const p=await ctx.newPage();p.on('pageerror',x=>e.push(x.message));
+await p.goto('file://'+ROOT+'/index.html#collection');await p.waitForTimeout(1200);
+console.log('store1',await p.evaluate(()=>document.getElementById('cstore').textContent));
+await p.click('#capopen');await p.fill('#capq','Annonciation');await p.waitForTimeout(200);await p.click('#found [data-pick]');await p.click('#capsave');await p.waitForTimeout(800);
+console.log('after',await p.evaluate(()=>document.getElementById('cstore').textContent+' | '+document.getElementById('toast').textContent+' | caps='+JSON.parse(localStorage.getItem('lar:caps')||'[]').length+' hpts='+document.getElementById('hpts').textContent));
+await p.reload();await p.waitForTimeout(1200);console.log('reload',await p.evaluate(()=>document.getElementById('hpts').textContent+' '+document.getElementById('cstore').textContent));
+console.log(e);await b.close()})();
