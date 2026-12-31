@@ -214,7 +214,7 @@ img.mine{object-fit:cover}
 .pho img{display:block;max-width:100%;max-height:58vh;margin:0 auto;border-radius:12px}.phn{display:flex;gap:8px;margin:10px 0}.phn .fav{flex:1}.phn button:disabled{opacity:.35}.hlast{display:flex;justify-content:space-between;align-items:baseline;margin:22px 0 8px}.fixd{font:inherit;font-size:16px;padding:8px 12px;border-radius:10px;border:1.5px solid var(--line);background:var(--chip);color:var(--ink);min-height:44px}
 .hlast h3{margin:0}.hlast a{color:var(--verm);font-size:15px}
 .gain{background:var(--panel);border-radius:12px;padding:12px 14px;margin:0 0 12px}.gain h3{margin:0 0 8px;font-size:16px}.gbs{display:flex;flex-wrap:wrap;gap:10px 14px;margin-top:10px}.gb{display:flex;align-items:center;gap:8px;font-size:14px;line-height:1.25}.gb svg{width:40px;height:40px;flex:none}.gb span{display:block;color:var(--mute);font-size:13px}
-.dup{display:flex;gap:12px;align-items:center;border:1.5px solid var(--on);border-radius:12px;padding:10px;margin:0 0 10px;font-size:15px}.dup img{width:64px;height:64px;object-fit:cover;border-radius:8px;flex:none}.dup p{margin:0}
+#resc{flex:none;width:auto;padding-inline:14px}#cwmore[hidden]{display:none}.dup{display:flex;gap:12px;align-items:center;border:1.5px solid var(--on);border-radius:12px;padding:10px;margin:0 0 10px;font-size:15px}.dup img{width:64px;height:64px;object-fit:cover;border-radius:8px;flex:none}.dup p{margin:0}
 .shot{text-align:center;margin-bottom:10px}.shot img{max-width:100%;max-height:300px;border-radius:10px}
 .srcs{display:grid;grid-template-columns:1fr 1fr;gap:10px}.srcs .btn{position:relative;display:flex;align-items:center;justify-content:center;text-align:center;min-height:52px;padding:11px 6px;box-sizing:border-box;margin:0;cursor:pointer}
 .srcs input{position:absolute;width:1px;height:1px;opacity:0}.srcs .btn:focus-within{outline:2px solid var(--on);outline-offset:2px}
@@ -965,6 +965,16 @@ const withPend=l=>{const p=typeof PEND==='object'?Object.values(PEND):[],h=new S
 const saveLocal=()=>{if(store.set('caps',CAPS))return true;
  CAPS.filter(c=>c.u).forEach(c=>store.del('th:'+c.id));store.del('phc');if(store.set('caps',CAPS))return true;
  toast(null,'<b>Mémoire de l’appareil pleine</b> · ce dernier ajout sera perdu à la fermeture.');return false};
+/* Accès en lecture : tout ce qui existe ici est réuni dans une seule liste, rien n’est remplacé */
+const lockLocal=()=>{const m={};[...store.get('caps',[]),...CAPS,...Object.values(PEND)].forEach(c=>{if(c&&Array.isArray(c.f))m[c.id]=c});CAPS=Object.values(m);LOCKED=true;MODE='local';if(saveLocal()){PEND={};if(UID)store.del('pend:'+UID)}drawAll()};
+/* Vignettes dont la liste a été perdue : date tirée de l’identifiant, lieu tiré de l’historique des flâneries */
+const orphans=()=>{const h=new Set([...CAPS,...store.get('caps',[]),...Object.values(PEND)].map(c=>c.id));try{return Object.keys(localStorage).filter(k=>/^lar:th:c[a-z0-9]{12}$/.test(k)).map(k=>k.slice(7)).filter(i=>!h.has(i)&&/^data:image\//.test(THUMB(i)||''))}catch(e){return []}};
+async function rescue(){
+ const bak=Object.fromEntries(store.get('bak',[]).map(c=>[c.id,c])),log=store.get('zenlog',[]),z=x=>String(x).padStart(2,'0');
+ const l=orphans().map(id=>{if(bak[id])return bak[id];const ts=parseInt(id.slice(1,9),36),D=new Date(ts),d=`${D.getFullYear()}-${z(D.getMonth()+1)}-${z(D.getDate())}`,x=log.find(x=>x.id&&Math.abs(+String(x.id).slice(1)-ts)<864e5&&x.d===d)||log.find(x=>x.d===d);return {id,f:[],d,m:x?flName(x)||x.nom||'':'',ts}});
+ for(const c of l)await saveCap(c);
+ drawAll();toast(null,`<b>${l.length} photo${l.length>1?'s':''} récupérée${l.length>1?'s':''}</b>`);
+}
 const loadLocal=()=>{CAPS=withPend(store.get('caps',[]));const seen=store.get('seen',null);if(seen&&seen.length&&!store.get('migr',false)){seen.forEach(i=>BY[i]&&CAPS.push({id:'v'+i,f:[i],d:'',m:'',ts:0}));store.set('caps',CAPS);store.set('migr',true)}};
 loadLocal();
 function stats(){
@@ -1018,15 +1028,15 @@ function flas(){
   return {id,k,n,d:c.d||'',l,x,un,np,u:Math.max(new Set(l.map(c=>c.ms)).size+np.length,x?+x.used||0:0),N:x?+x.n||ZN:ZN}}).sort((a,b)=>b.d.localeCompare(a.d)||(b.l[0].ts||0)-(a.l[0].ts||0));
 }
 const flaOf=c=>c&&c.zen?flas().find(f=>f.l.some(x=>x.id===c.id)):null;
-function drawFlas(){const el=$('cfl');if(!el)return;const L=flas();el.hidden=!L.length;
- el.innerHTML=L.length?`<h3 class="cat">Mes flâneries</h3><div class="flr">${L.map(f=>{const s=f.l.map(qsrc).filter(Boolean);return `<button class="flc" data-fla="${esc(f.id)}"><span class="flm n${s.length>3?4:1}">${s.slice(0,s.length>3?4:1).map(u=>`<img src="${esc(u)}" alt="" loading="lazy">`).join('')}</span><b>${esc(isCity(f.k)?f.k.slice(1):f.n)}</b><span>${esc(fdate(f.d))} · ${f.u}/${f.N}</span></button>`}).join('')}</div>`:''}
+function drawFlas(){const el=$('cfl');if(!el)return;const L=flas(),o=orphans().length;el.hidden=!L.length&&!o;
+ el.innerHTML=(o?`<div class="dup"><p><b>${o} photo${o>1?'s':''} retrouvée${o>1?'s':''} sur cet appareil</b></p><button class="btn" id="resc">Récupérer</button></div>`:'')+(L.length?`<h3 class="cat">Mes flâneries</h3><div class="flr">${L.map(f=>{const s=f.l.map(qsrc).filter(Boolean);return `<button class="flc" data-fla="${esc(f.id)}"><span class="flm n${s.length>3?4:1}">${s.slice(0,s.length>3?4:1).map(u=>`<img src="${esc(u)}" alt="" loading="lazy">`).join('')}</span><b>${esc(isCity(f.k)?f.k.slice(1):f.n)}</b><span>${esc(fdate(f.d))} · ${f.u}/${f.N}</span></button>`}).join('')}</div>`:'')}
 function openFla(id){
  const f=flas().find(x=>x.id===id);if(!f)return;CAP=null;PHO='';FLN=id;
  $('dt').textContent=f.n;$('dk').textContent=`${fdate(f.d)} · ${f.u}/${f.N} missions`;
  $('db').innerHTML=`<div class="flg">${f.l.map(c=>{const s=qsrc(c);return `<button class="vph" data-pho="${esc(c.id)}">${s?`<img src="${esc(s)}" alt="${esc(c.ms||'Photo')}" loading="lazy">`:'<i class="flo"></i>'}<span>${c.fav?'★ ':''}${esc(c.ms||'')}</span></button>`}).join('')}${f.np.map(s=>`<div class="vph"><i class="flo">✓</i><span>${esc(s)}</span></div>`).join('')}${f.un.map(s=>`<div class="vph flu"><i class="flo"></i><span>${esc(s)}</span></div>`).join('')}</div>${f.x&&f.x.q1?`<p class="flq">« ${esc(f.x.q1)} »</p>`:''}${f.k?`<div class="act"><button class="btn alt" data-ven="${esc(f.k)}">Voir le lieu</button></div>`:''}`;
  showDlg();$('db').scrollTop=$('dlg').scrollTop=0;
 }
-document.addEventListener('click',e=>{const b=e.target.closest?.('[data-fla]');if(b)openFla(b.dataset.fla)});
+document.addEventListener('click',e=>{if(e.target.id==='resc'){e.target.disabled=true;rescue();return}const b=e.target.closest?.('[data-fla]');if(b)openFla(b.dataset.fla)});
 function drawZenLine(){const el=$('czen');if(!el)return;const z=store.get('zen',null);if(z&&z.phase&&z.phase!=='prep'){el.hidden=false;el.innerHTML=`Flânerie en cours · ${esc(zven(z))} · <a href="#zen">reprendre</a>`}else el.hidden=true}
 function drawHeader(){try{drawZenLine()}catch(e){}const s=stats();$('hpts').textContent=s.pts+' pt'+(s.pts>1?'s':'');$('hlvl').textContent=s.lvl+' · '+s.got.size+' fiche'+(s.got.size>1?'s':'')}
 function drawCollection(){
@@ -1036,8 +1046,7 @@ function drawCollection(){
  $('cbar').style.width=(s.next?Math.round((s.pts-s.cur)/(s.next[0]-s.cur)*100):100)+'%';
  $('cnext').textContent=s.next?`${s.pts} points · encore ${s.next[0]-s.pts} pour devenir ${s.next[1]}`:`${s.pts} points · niveau maximal atteint`;
  $('cstats').innerHTML=[[s.got.size+' / '+ALL.length,'fiches trouvées'],[s.pho,'photos'],[s.mus.size,s.mus.size>1?'lieux':'lieu'],[s.bad.filter(b=>b.on).length+' / '+BADGES.length,'badges'],[s.bad.reduce((a,b)=>a+(b.lv?b.lvl:b.on?1:0),0),'niveaux']].map(([a,b])=>`<div><b>${a}</b><span>${b}</span></div>`).join('');
- $('cstore').textContent=MODE==='db'?(Object.keys(PEND).length||store.get('caps',[]).length?'Envoi vers votre compte en attente.':'Synchronisée avec votre compte.'):(()=>{const h=new Set(CAPS.map(c=>c.id));let o=0,t=0;try{for(const k of Object.keys(localStorage))if(k.startsWith('lar:th:')){t++;if(!h.has(k.slice(7)))o++}}catch(e){}
-  return `Sur cet appareil seulement : ${CAPS.length} œuvre${CAPS.length>1?'s':''}, ${flas().length} flânerie${flas().length>1?'s':''}${o?`, ${o} photo${o>1?'s':''} sans fiche retrouvée${o>1?'s':''}`:''}.${LOCKED?' Accès en lecture.':''}`})();
+ $('cstore').textContent=MODE==='db'?(Object.keys(PEND).length||store.get('caps',[]).length?'Envoi vers votre compte en attente.':'Synchronisée avec votre compte.'):(()=>{  return `Sur cet appareil seulement : ${CAPS.length} œuvre${CAPS.length>1?'s':''}, ${flas().length} flânerie${flas().length>1?'s':''}${orphans().length?`, ${orphans().length} à récupérer`:''}.${LOCKED?' Accès en lecture.':''}`})();
  const bcard=b=>`<button class="badge ${b.on?'':'lock'}${b.id===BSEL?' sel':''}" data-badge="${b.id}" aria-expanded="${b.id===BSEL}">${medal(b.k,b.on,b.lvl)}<b>${esc(b.n)}</b><span>${b.lv?(b.lvl?`Niveau ${b.lvl}${b.max?' (maximum)':''}`:'Pas encore commencé'):esc(b.d)}</span>${(b.lv?!b.max:!b.on)?`<div class="pg"><i style="width:${Math.round(Math.min(b.have,b.need)/b.need*100)}%"></i></div><span>${b.lv?`${b.have} / ${b.need} ${esc(b.u)}`:`${b.have} / ${b.need}`}</span>`:(b.lv?`<span>${b.have} ${esc(b.u)}</span>`:'')}</button>`;
  $('cbadges').after($('bdet'));$('cbadges').innerHTML=['art','lieu','rel','ant','arc'].map(k=>{const l=s.bad.filter(b=>(b.tr||'art')===k);return `<h4 class="bgh">${k==='lieu'?'Musées et villes':TRN[k]} <span>${l.filter(b=>b.on).length} / ${l.length}</span></h4>`+l.map(bcard).join('')}).join('');drawBadgeDet(s);{const q=BSEL&&document.querySelector('#cbadges .badge.sel');if(q)q.after($('bdet'))}
  drawProg(s.got);drawVenues(s.got);drawVitrine();
@@ -1116,7 +1125,7 @@ document.addEventListener('change',e=>{if(e.target.id==='cwv'){CWN=12;drawWorks(
 document.addEventListener('click',e=>{const t=e.target.closest?.('[data-pho],#cwf,#cwmore');if(!t)return;if(!t.closest('#db'))FLN='';if(t.id==='cwf'){CWF=!CWF;CWN=12;drawWorks()}else if(t.id==='cwmore'){CWN=9999;drawWorks()}else openPhoto(t.dataset.pho)});
 /* Rien n’attend indéfiniment le réseau : au-delà du délai, on garde sur l’appareil et on renvoie plus tard */
 const lim=(p,ms)=>new Promise((y,n)=>{const t=setTimeout(()=>n(Object.assign(new Error('Réseau trop lent'),{code:'slow'})),ms);p.then(v=>{clearTimeout(t);y(v)},e=>{clearTimeout(t);n(e)})});
-const NETMS=8000,denied=e=>/permission|denied|forbidden|not_granted|unauth/i.test((e?.code||'')+' '+(e?.message||''));
+const NETMS=8000,denied=e=>/invalid_argument|permission|denied|forbidden|not_granted|unauth/i.test((e?.code||'')+' '+(e?.message||''));
 PEND={};let pendBusy=false;const UPG=new Set();
 const pendSet=()=>{if(UID)store.set('pend:'+UID,PEND)};
 const pendDone=c=>{if(PEND[c.id]===c){delete PEND[c.id];pendSet()}};
@@ -1139,7 +1148,7 @@ async function putPhoto(rec,blob,small,ms=NETMS){
 }
 async function saveCap(c,ms=NETMS){
  CAPS=CAPS.filter(x=>x.id!==c.id).concat(c);schedProf();
- if(MODE==='db'){const p=COL.doc(c.id).set(c);try{await lim(p,ms);if(PEND[c.id]){delete PEND[c.id];pendSet()}}catch(e){if(!denied(e)){PEND[c.id]=c;pendSet();p.then(()=>pendDone(c)).catch(()=>{});return}MODE='local';LOCKED=true;if(saveLocal())toast(null,'Votre accès ne permet pas d’enregistrer dans votre compte : vos découvertes sont gardées sur cet appareil.');drawCollection();return false}}
+ if(MODE==='db'){const p=COL.doc(c.id).set(c);try{await lim(p,ms);if(PEND[c.id]){delete PEND[c.id];pendSet()}}catch(e){if(!denied(e)){PEND[c.id]=c;pendSet();p.then(()=>pendDone(c)).catch(()=>{});return}lockLocal();if(CAPS.length)toast(null,'Votre accès ne permet pas d’enregistrer dans votre compte : vos découvertes sont gardées sur cet appareil.');drawCollection();return false}}
  else return saveLocal();
 }
 async function delCap(id){
@@ -1161,6 +1170,8 @@ function toast(k,html){const t=$('toast');t.innerHTML=(k?medal(k,true):'')+`<div
  if(!db||!uid){drawCollection();return}
  DB=db;UID=uid;COL=db.collection('data/users/'+uid);PEND=store.get('pend:'+uid,{});syncPrf();syncQuiz();
  navigator.storage?.persist?.().catch(()=>{});
+ /* Sans droit d’écriture, on n’essaie même pas : la liste de l’appareil fait foi */
+ if(user.can&&await user.can('data.write').catch(()=>null)===false){let old=[];try{old=(await lim(COL.get(),NETMS)).docs.map(d=>d.data()).filter(c=>c&&Array.isArray(c.f))}catch(e){}CAPS=CAPS.concat(old.filter(o=>!CAPS.some(c=>c.id===o.id)));lockLocal();return}
  const timer=setTimeout(()=>{if(MODE!=='db')$('cstore').textContent='Sur cet appareil : compte injoignable.'},10000);
  let migrated=false,first=false;
  COL.onSnapshot(async snap=>{
@@ -1173,7 +1184,7 @@ function toast(k,html){const t=$('toast');t.innerHTML=(k?medal(k,true):'')+`<div
    if(local.length){drawAll();store.set('bak',store.get('caps',[]));
     try{for(const c of local)await lim(COL.doc(c.id).set(c),NETMS)}catch(e){
      if(e.code==='slow'){migrated=false;drawAll();return}
-     LOCKED=true;MODE='local';loadLocal();drawAll();return}}
+     lockLocal();return}}
    store.set('caps',[]);
   }
   drawAll();if(migrated){upThumbs();if(!first){first=true;flushPend()}}
