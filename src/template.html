@@ -839,7 +839,7 @@ const AV=x=>AVR(AVM[x.id]||(x.tr==='arc'?'bfac':x.tr==='ant'?(x.kind==='o'&&/Arc
 const pic=x=>x.tr!=='rel'?(W[x.id]?img(x.id):`<div class="avw">${AV(x)}</div>`):x.kind==='p'?IC.figure(x):x.kind==='o'?IC.obj(x.id,x.nom):'<div class="ph"></div>';
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const $=i=>document.getElementById(i);
-const store={get(k,d){try{const v=localStorage.getItem('lar:'+k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem('lar:'+k,JSON.stringify(v))}catch(e){}},del(k){try{localStorage.removeItem('lar:'+k)}catch(e){}}};
+const store={get(k,d){try{const v=localStorage.getItem('lar:'+k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem('lar:'+k,JSON.stringify(v));return true}catch(e){return false}},del(k){try{localStorage.removeItem('lar:'+k)}catch(e){}}};
 const norm=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
 const IC=window.ICONS||{icon:()=>'',figure:()=>'',has:()=>false};
 {const ob=IC.obj;IC.obj=function(i,n){return i==='ossuaire'?AVR('boss',i):ob?ob.call(this,i,n):''}}
@@ -956,11 +956,16 @@ function medal(k,on,lvl){const av=String(k).startsWith('av:');if(String(k).start
 
 /* Collection : état et stockage */
 let CAPS=[];          // {id,f:[ids],d:'YYYY-MM-DD',m:'musée',a:assetId,u:url,ts}
-let LOCKED=false,MODE='local',DB=null,COL=null,ASSETS=null,SAMPLE=null;
+var PEND={};let LOCKED=false,MODE='local',DB=null,COL=null,ASSETS=null,SAMPLE=null;
 const THUMB=id=>store.get('th:'+id,null);
 /* Reliques hors liste : une par nom, la première photo sert d'image */
 function MYREL(){const m=new Map();[...CAPS].sort((a,b)=>(a.ts||0)-(b.ts||0)).forEach(c=>{if(c.r&&c.r.n){const k=norm(c.r.n);if(!m.has(k))m.set(k,{...c.r,cid:c.id,src:c.u||THUMB(c.id),m:c.m})}});return [...m.values()]}
-const loadLocal=()=>{CAPS=store.get('caps',[]);const seen=store.get('seen',null);if(seen&&seen.length&&!store.get('migr',false)){seen.forEach(i=>BY[i]&&CAPS.push({id:'v'+i,f:[i],d:'',m:'',ts:0}));store.set('caps',CAPS);store.set('migr',true)}};
+/* Copie de l’appareil : jamais masquée ni effacée tant que le compte ne l’a pas reçue */
+const withPend=l=>{const p=typeof PEND==='object'?Object.values(PEND):[],h=new Set(p.map(c=>c.id));return p.length?l.filter(c=>!h.has(c.id)).concat(p):l};
+const saveLocal=()=>{if(store.set('caps',CAPS))return true;
+ CAPS.filter(c=>c.u).forEach(c=>store.del('th:'+c.id));store.del('phc');if(store.set('caps',CAPS))return true;
+ toast(null,'<b>Mémoire de l’appareil pleine</b> · ce dernier ajout sera perdu à la fermeture.');return false};
+const loadLocal=()=>{CAPS=withPend(store.get('caps',[]));const seen=store.get('seen',null);if(seen&&seen.length&&!store.get('migr',false)){seen.forEach(i=>BY[i]&&CAPS.push({id:'v'+i,f:[i],d:'',m:'',ts:0}));store.set('caps',CAPS);store.set('migr',true)}};
 loadLocal();
 function stats(){
  const got=new Set(CAPS.flatMap(c=>c.f));
@@ -1031,7 +1036,8 @@ function drawCollection(){
  $('cbar').style.width=(s.next?Math.round((s.pts-s.cur)/(s.next[0]-s.cur)*100):100)+'%';
  $('cnext').textContent=s.next?`${s.pts} points · encore ${s.next[0]-s.pts} pour devenir ${s.next[1]}`:`${s.pts} points · niveau maximal atteint`;
  $('cstats').innerHTML=[[s.got.size+' / '+ALL.length,'fiches trouvées'],[s.pho,'photos'],[s.mus.size,s.mus.size>1?'lieux':'lieu'],[s.bad.filter(b=>b.on).length+' / '+BADGES.length,'badges'],[s.bad.reduce((a,b)=>a+(b.lv?b.lvl:b.on?1:0),0),'niveaux']].map(([a,b])=>`<div><b>${a}</b><span>${b}</span></div>`).join('');
- $('cstore').textContent=MODE==='db'?'Synchronisée avec votre compte.':LOCKED?'Sur cet appareil seulement (accès en lecture).':'Sur cet appareil seulement.';
+ $('cstore').textContent=MODE==='db'?(Object.keys(PEND).length||store.get('caps',[]).length?'Envoi vers votre compte en attente.':'Synchronisée avec votre compte.'):(()=>{const h=new Set(CAPS.map(c=>c.id));let o=0,t=0;try{for(const k of Object.keys(localStorage))if(k.startsWith('lar:th:')){t++;if(!h.has(k.slice(7)))o++}}catch(e){}
+  return `Sur cet appareil seulement : ${CAPS.length} œuvre${CAPS.length>1?'s':''}, ${flas().length} flânerie${flas().length>1?'s':''}${o?`, ${o} photo${o>1?'s':''} sans fiche retrouvée${o>1?'s':''}`:''}.${LOCKED?' Accès en lecture.':''}`})();
  const bcard=b=>`<button class="badge ${b.on?'':'lock'}${b.id===BSEL?' sel':''}" data-badge="${b.id}" aria-expanded="${b.id===BSEL}">${medal(b.k,b.on,b.lvl)}<b>${esc(b.n)}</b><span>${b.lv?(b.lvl?`Niveau ${b.lvl}${b.max?' (maximum)':''}`:'Pas encore commencé'):esc(b.d)}</span>${(b.lv?!b.max:!b.on)?`<div class="pg"><i style="width:${Math.round(Math.min(b.have,b.need)/b.need*100)}%"></i></div><span>${b.lv?`${b.have} / ${b.need} ${esc(b.u)}`:`${b.have} / ${b.need}`}</span>`:(b.lv?`<span>${b.have} ${esc(b.u)}</span>`:'')}</button>`;
  $('cbadges').after($('bdet'));$('cbadges').innerHTML=['art','lieu','rel','ant','arc'].map(k=>{const l=s.bad.filter(b=>(b.tr||'art')===k);return `<h4 class="bgh">${k==='lieu'?'Musées et villes':TRN[k]} <span>${l.filter(b=>b.on).length} / ${l.length}</span></h4>`+l.map(bcard).join('')}).join('');drawBadgeDet(s);{const q=BSEL&&document.querySelector('#cbadges .badge.sel');if(q)q.after($('bdet'))}
  drawProg(s.got);drawVenues(s.got);drawVitrine();
@@ -1111,7 +1117,7 @@ document.addEventListener('click',e=>{const t=e.target.closest?.('[data-pho],#cw
 /* Rien n’attend indéfiniment le réseau : au-delà du délai, on garde sur l’appareil et on renvoie plus tard */
 const lim=(p,ms)=>new Promise((y,n)=>{const t=setTimeout(()=>n(Object.assign(new Error('Réseau trop lent'),{code:'slow'})),ms);p.then(v=>{clearTimeout(t);y(v)},e=>{clearTimeout(t);n(e)})});
 const NETMS=8000,denied=e=>/permission|denied|forbidden|not_granted|unauth/i.test((e?.code||'')+' '+(e?.message||''));
-let PEND={},pendBusy=false;const UPG=new Set();
+PEND={};let pendBusy=false;const UPG=new Set();
 const pendSet=()=>{if(UID)store.set('pend:'+UID,PEND)};
 const pendDone=c=>{if(PEND[c.id]===c){delete PEND[c.id];pendSet()}};
 async function flushPend(){
@@ -1133,12 +1139,12 @@ async function putPhoto(rec,blob,small,ms=NETMS){
 }
 async function saveCap(c,ms=NETMS){
  CAPS=CAPS.filter(x=>x.id!==c.id).concat(c);schedProf();
- if(MODE==='db'){const p=COL.doc(c.id).set(c);try{await lim(p,ms);if(PEND[c.id]){delete PEND[c.id];pendSet()}}catch(e){if(!denied(e)){PEND[c.id]=c;pendSet();p.then(()=>pendDone(c)).catch(()=>{});return}MODE='local';LOCKED=true;store.set('caps',CAPS);toast(null,'Votre accès ne permet pas d’enregistrer dans votre compte : vos découvertes sont gardées sur cet appareil.');drawCollection()}}
- else store.set('caps',CAPS);
+ if(MODE==='db'){const p=COL.doc(c.id).set(c);try{await lim(p,ms);if(PEND[c.id]){delete PEND[c.id];pendSet()}}catch(e){if(!denied(e)){PEND[c.id]=c;pendSet();p.then(()=>pendDone(c)).catch(()=>{});return}MODE='local';LOCKED=true;if(saveLocal())toast(null,'Votre accès ne permet pas d’enregistrer dans votre compte : vos découvertes sont gardées sur cet appareil.');drawCollection();return false}}
+ else return saveLocal();
 }
 async function delCap(id){
  const c=CAPS.find(x=>x.id===id);CAPS=CAPS.filter(x=>x.id!==id);store.del('th:'+id);if(PEND[id]){delete PEND[id];pendSet()}schedProf();
- if(MODE==='db'){try{await COL.doc(id).delete()}catch(e){}}else store.set('caps',CAPS);
+ if(MODE==='db'){try{await COL.doc(id).delete()}catch(e){}}else saveLocal();
  if(c&&c.a&&ASSETS){try{await ASSETS.delete(c.a)}catch(e){}}
  drawAll();
 }
@@ -1154,19 +1160,21 @@ function toast(k,html){const t=$('toast');t.innerHTML=(k?medal(k,true):'')+`<div
  const uid=user?await user.id().catch(()=>null):null;
  if(!db||!uid){drawCollection();return}
  DB=db;UID=uid;COL=db.collection('data/users/'+uid);PEND=store.get('pend:'+uid,{});syncPrf();syncQuiz();
+ navigator.storage?.persist?.().catch(()=>{});
  const timer=setTimeout(()=>{if(MODE!=='db')$('cstore').textContent='Sur cet appareil : compte injoignable.'},10000);
  let migrated=false,first=false;
  COL.onSnapshot(async snap=>{
   if(LOCKED)return;
   if(snap.metadata.fromCache&&snap.empty)return;
   clearTimeout(timer);MODE='db';
-  CAPS=snap.docs.map(d=>d.data()).filter(c=>c&&Array.isArray(c.f));
-  {const p=Object.values(PEND);if(p.length)CAPS=CAPS.filter(c=>!PEND[c.id]).concat(p)}
+  const got=snap.docs.map(d=>d.data()).filter(c=>c&&Array.isArray(c.f)),ids=new Set(got.map(c=>c.id)),local=store.get('caps',[]).filter(c=>!ids.has(c.id));
+  CAPS=withPend(got.concat(local));
   if(!snap.metadata.fromCache&&!migrated){migrated=true;
-   const local=store.get('caps',[]);const have=new Set(CAPS.map(c=>c.id));
-   let fail=false;for(const c of local){if(!have.has(c.id)){try{await COL.doc(c.id).set(c)}catch(e){fail=true;break}}}
-   if(fail){LOCKED=true;MODE='local';loadLocal();drawAll();return}
-   if(local.length)store.set('caps',[]);
+   if(local.length){drawAll();store.set('bak',store.get('caps',[]));
+    try{for(const c of local)await lim(COL.doc(c.id).set(c),NETMS)}catch(e){
+     if(e.code==='slow'){migrated=false;drawAll();return}
+     LOCKED=true;MODE='local';loadLocal();drawAll();return}}
+   store.set('caps',[]);
   }
   drawAll();if(migrated){upThumbs();if(!first){first=true;flushPend()}}
  },e=>{clearTimeout(timer);MODE='local';loadLocal();drawAll()});
@@ -1289,14 +1297,15 @@ async function identify(blob){
 async function saveCapture(){
  const c=CAP;if(!c||c.sv)return;if($('rn'))readRel();
  if(!(c.f.size||c.r?.n)){const q=$('capq');q.scrollIntoView({block:'center'});q.focus();return}
- c.sv=true;capBtn();const before=stats();let rec,sent=true;
+ c.sv=true;capBtn();const before=stats();let rec,sent=true,told=false;
  try{
   const m=plName(c.pl);store.set('lastm',m);
   rec={id:'c'+Date.now().toString(36)+Math.random().toString(36).slice(2,6),f:[...c.f],d:capDay(c),m,ts:Date.now()};if(c.s)rec.s=c.s;if(c.r?.n)rec.r=c.r;if(c.h)rec.h=c.h;if(c.oeuvre)rec.o=String(c.oeuvre).slice(0,160);
   sent=await putPhoto(rec,c.blob,c.small);
-  await saveCap(rec);if(PEND[rec.id])sent=false;
+  told=await saveCap(rec)===false;if(PEND[rec.id])sent=false;
  }catch(e){c.sv=false;if(CAP===c)capBtn();toast(null,'Enregistrement impossible : '+esc(e.message||'erreur'));return}
  if(CAP===c)closeDlg();
+ if(told){drawAll();return}
  if(!sent){drawAll();toast(null,'<b>Photo ajoutée</b> · réseau lent, l’envoi se terminera plus tard');return}
  const after=stats();
  const gained=after.pts-before.pts,nb=after.bad.filter(b=>{const o=before.bad.find(x=>x.id===b.id);return b.on&&(!o.on||(b.lvl||0)>(o.lvl||0))});
@@ -2441,14 +2450,14 @@ async function zFinish(){
  const btn=document.querySelector('[data-z="save"]');if(btn){btn.disabled=true;btn.textContent='Enregistrement…'}
  {const c={};Object.values(z.m).forEach(s=>{if(s.d)c[s.d]=(c[s.d]||0)+1});const b=Object.entries(c).sort((a,b)=>b[1]-a[1])[0];if(b)z.d=b[0]}
  const shr=PRF.on&&DB&&UID?z.sh!==false:null;
- const before=stats();const m=z.ven==='_'?(z.other||''):vinfo(z.ven).n,zid='z'+z.ts;let n=0,slow=false;if(m)store.set('lastm',m);
+ const before=stats();const m=z.ven==='_'?(z.other||''):vinfo(z.ven).n,zid='z'+z.ts;let n=0,slow=false,told=false;if(m)store.set('lastm',m);
  for(const i of Object.keys(z.m).map(Number).sort((a,b)=>a-b)){
   const s=z.m[i];if(!s.f||!s.f.length)continue;
   const rec={id:'c'+Date.now().toString(36)+Math.random().toString(36).slice(2,6),f:s.f.slice(0,8),d:z.d,m:s.v&&VBY[s.v]?VBY[s.v].n:m,ts:Date.now(),zen:1,ms:M[i].s,zid};if(isCity(z.ven))rec.zv=m;if(!n){const a=M.map((x,j)=>[x.s,z.m[j]]);rec.zu=a.filter(x=>!x[1]).map(x=>x[0]);rec.zp=a.filter(x=>x[1]&&!(x[1].f||[]).length).map(x=>x[0])}if(shr===false)rec.np=true;
   if(i===z.fav&&CAPS.filter(x=>x.fav).length<4)rec.fav=true;
   if(s.note)rec.nt=s.note.slice(0,200);{const h=await phash(s.img);if(h)rec.h=h}if(s.ana&&s.ana.oeuvre)rec.o=s.ana.oeuvre.slice(0,160);
   try{const blob=d2b(s.img),sm=await shrink(blob,320,.7);if(!await putPhoto(rec,blob,sm.data,slow?800:NETMS))slow=true}catch(e){}
-  await saveCap(rec,slow?800:NETMS);if(PEND[rec.id])slow=true;n++;
+  if(await saveCap(rec,slow?800:NETMS)===false)told=true;if(PEND[rec.id])slow=true;n++;
  }
  {const H=store.get('zmh',{});Object.keys(z.m).forEach(i=>{if(M[i])H[M[i].t]=Date.now()});store.set('zmh',H)}
  const log=store.get('zenlog',[]);const fv=z.fav!=null&&z.m[z.fav];
@@ -2456,7 +2465,7 @@ async function zFinish(){
  store.set('zenlog',log.slice(0,30));if(PRF.on)schedProf();
  const after=stats();ZEN=null;store.del('zen');ZPEND=null;ZQ=[];ZDUP.clear();
  location.hash='collection';drawAll();
- toast(null,n?`<b>Visite terminée</b> · ${n} photo${n>1?'s':''} ajoutée${n>1?'s':''}${after.pts>before.pts?` · +${after.pts-before.pts} points`:''}`:'<b>Visite terminée</b>');
+ if(!told)toast(null,n?`<b>Visite terminée</b> · ${n} photo${n>1?'s':''} ajoutée${n>1?'s':''}${after.pts>before.pts?` · +${after.pts-before.pts} points`:''}`:'<b>Visite terminée</b>');
 }
 function zenLeave(){document.body.classList.remove('zen');ZSET.st=0;ZSET.open=null;ZSET.M=null;ZSET.want=null}
 document.addEventListener('change',e=>{
