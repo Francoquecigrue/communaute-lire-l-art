@@ -956,7 +956,7 @@ function medal(k,on,lvl){const av=String(k).startsWith('av:');if(String(k).start
 
 /* Collection : état et stockage */
 let CAPS=[];          // {id,f:[ids],d:'YYYY-MM-DD',m:'musée',a:assetId,u:url,ts}
-var PEND={};let LOCKED=false,MODE='local',DB=null,COL=null,ASSETS=null,SAMPLE=null;
+var PEND={};let LOADING=!!(window.claude&&window.claude.use),ASSETP=null;let LOCKED=false,MODE='local',DB=null,COL=null,ASSETS=null,SAMPLE=null;
 const THUMB=id=>store.get('th:'+id,null);
 /* Reliques hors liste : une par nom, la première photo sert d'image */
 function MYREL(){const m=new Map();[...CAPS].sort((a,b)=>(a.ts||0)-(b.ts||0)).forEach(c=>{if(c.r&&c.r.n){const k=norm(c.r.n);if(!m.has(k))m.set(k,{...c.r,cid:c.id,src:c.u||THUMB(c.id),m:c.m})}});return [...m.values()]}
@@ -966,7 +966,7 @@ const saveLocal=()=>{if(store.set('caps',CAPS))return true;
  CAPS.filter(c=>c.u).forEach(c=>store.del('th:'+c.id));store.del('phc');if(store.set('caps',CAPS))return true;
  toast(null,'<b>Mémoire de l’appareil pleine</b> · ce dernier ajout sera perdu à la fermeture.');return false};
 /* Accès en lecture : tout ce qui existe ici est réuni dans une seule liste, rien n’est remplacé */
-const lockLocal=()=>{const m={};[...store.get('caps',[]),...CAPS,...Object.values(PEND)].forEach(c=>{if(c&&Array.isArray(c.f))m[c.id]=c});CAPS=Object.values(m);LOCKED=true;MODE='local';if(saveLocal()){PEND={};if(UID)store.del('pend:'+UID)}drawAll()};
+const lockLocal=()=>{const m={};[...store.get('caps',[]),...CAPS,...Object.values(PEND)].forEach(c=>{if(c&&Array.isArray(c.f))m[c.id]=c});CAPS=Object.values(m);LOCKED=true;MODE='local';LOADING=false;if(saveLocal()){PEND={};if(UID)store.del('pend:'+UID)}drawAll()};
 /* Vignettes dont la liste a été perdue : date tirée de l’identifiant, lieu tiré de l’historique des flâneries */
 const orphans=()=>{const h=new Set([...CAPS,...store.get('caps',[]),...Object.values(PEND)].map(c=>c.id));try{return Object.keys(localStorage).filter(k=>/^lar:th:c[a-z0-9]{12}$/.test(k)).map(k=>k.slice(7)).filter(i=>!h.has(i)&&/^data:image\//.test(THUMB(i)||''))}catch(e){return []}};
 async function rescue(){
@@ -1046,7 +1046,7 @@ function drawCollection(){
  $('cbar').style.width=(s.next?Math.round((s.pts-s.cur)/(s.next[0]-s.cur)*100):100)+'%';
  $('cnext').textContent=s.next?`${s.pts} points · encore ${s.next[0]-s.pts} pour devenir ${s.next[1]}`:`${s.pts} points · niveau maximal atteint`;
  $('cstats').innerHTML=[[s.got.size+' / '+ALL.length,'fiches trouvées'],[s.pho,'photos'],[s.mus.size,s.mus.size>1?'lieux':'lieu'],[s.bad.filter(b=>b.on).length+' / '+BADGES.length,'badges'],[s.bad.reduce((a,b)=>a+(b.lv?b.lvl:b.on?1:0),0),'niveaux']].map(([a,b])=>`<div><b>${a}</b><span>${b}</span></div>`).join('');
- $('cstore').textContent=MODE==='db'?(Object.keys(PEND).length||store.get('caps',[]).length?'Envoi vers votre compte en attente.':'Synchronisée avec votre compte.'):(()=>{  return `Sur cet appareil seulement : ${CAPS.length} œuvre${CAPS.length>1?'s':''}, ${flas().length} flânerie${flas().length>1?'s':''}${orphans().length?`, ${orphans().length} à récupérer`:''}.${LOCKED?' Accès en lecture.':''}`})();
+ $('cstore').textContent=LOADING?'Chargement…':MODE==='db'?(Object.keys(PEND).length||store.get('caps',[]).length?'Envoi vers votre compte en attente.':'Synchronisée avec votre compte.'):(()=>{  return `Sur cet appareil seulement : ${CAPS.length} œuvre${CAPS.length>1?'s':''}, ${flas().length} flânerie${flas().length>1?'s':''}${orphans().length?`, ${orphans().length} à récupérer`:''}.${LOCKED?' Accès en lecture.':''}`})();
  const bcard=b=>`<button class="badge ${b.on?'':'lock'}${b.id===BSEL?' sel':''}" data-badge="${b.id}" aria-expanded="${b.id===BSEL}">${medal(b.k,b.on,b.lvl)}<b>${esc(b.n)}</b><span>${b.lv?(b.lvl?`Niveau ${b.lvl}${b.max?' (maximum)':''}`:'Pas encore commencé'):esc(b.d)}</span>${(b.lv?!b.max:!b.on)?`<div class="pg"><i style="width:${Math.round(Math.min(b.have,b.need)/b.need*100)}%"></i></div><span>${b.lv?`${b.have} / ${b.need} ${esc(b.u)}`:`${b.have} / ${b.need}`}</span>`:(b.lv?`<span>${b.have} ${esc(b.u)}</span>`:'')}</button>`;
  $('cbadges').after($('bdet'));$('cbadges').innerHTML=['art','lieu','rel','ant','arc'].map(k=>{const l=s.bad.filter(b=>(b.tr||'art')===k);return `<h4 class="bgh">${k==='lieu'?'Musées et villes':TRN[k]} <span>${l.filter(b=>b.on).length} / ${l.length}</span></h4>`+l.map(bcard).join('')}).join('');drawBadgeDet(s);{const q=BSEL&&document.querySelector('#cbadges .badge.sel');if(q)q.after($('bdet'))}
  drawProg(s.got);drawVenues(s.got);drawVitrine();
@@ -1065,7 +1065,7 @@ function worksList(){
 }
 function drawWorks(){
  const n=CAPS.length;$('cworks').hidden=!n;
- if(!n){$('ccaps').innerHTML='<p class="empty">Rien pour l’instant. Photographiez une œuvre que vous reconnaissez.</p>';$('cwmore').hidden=true;return}
+ if(!n){$('ccaps').innerHTML=LOADING?`<p class="empty">${LOADING==='slow'?'Votre compte ne répond pas encore. Vos œuvres s’afficheront dès qu’il répond.':'Chargement…'}</p>`:'<p class="empty">Rien pour l’instant. Photographiez une œuvre que vous reconnaissez.</p>';$('cwmore').hidden=true;return}
  const vs={};capsBy().forEach(c=>{const k=vkey(c.m);if(k)vs[k]=(vs[k]||0)+1});const sel=$('cwv').value;
  $('cwv').innerHTML='<option value="">Tous les lieux</option>'+Object.entries(vs).map(([k,q])=>`<option value="${esc(k)}">${esc(vinfo(k).n)} (${q})</option>`).join('');$('cwv').value=vs[sel]?sel:'';
  $('cwf').setAttribute('aria-pressed',CWF);
@@ -1139,6 +1139,7 @@ const b2d=b=>new Promise(y=>{const r=new FileReader();r.onload=()=>y(r.result);r
 /* Envoie la photo ; renvoie false si elle attend sur l’appareil */
 async function putPhoto(rec,blob,small,ms=NETMS){
  const keep=async()=>{const k='th:'+rec.id,d=blob?await b2d(blob):'';if(d)store.set(k,d);if(small&&(!d||THUMB(rec.id)!==d))store.set(k,small)};
+ if(blob&&!ASSETS&&MODE==='db'&&ASSETP)try{await lim(ASSETP,ms)}catch(e){await keep();return false}
  if(!blob||!ASSETS||MODE!=='db'){if(small)store.set('th:'+rec.id,small);return true}
  const p=ASSETS.upload(blob);
  try{const a=await lim(p,ms);rec.a=a.id;rec.u=a.url;return true}
@@ -1163,11 +1164,14 @@ function toast(k,html){const t=$('toast');t.innerHTML=(k?medal(k,true):'')+`<div
 /* Capacités de la plateforme (absentes hors claude.ai : tout reste local) */
 (async()=>{
  const C=window.claude;if(!C||!C.use)return;
- const [db,user,as,sa]=await Promise.all(['db','user','assets','sample'].map(n=>C.use(n).catch(()=>null)));
- ASSETS=as;
- if(sa){try{const l=await sa.limits();if(l&&l.images)SAMPLE=sa}catch(e){}}
+ /* Chaque service à son rythme : la collection n’attend ni l’envoi de photos ni Claude */
+ const use=n=>C.use(n).catch(()=>null);
+ setTimeout(()=>{if(LOADING){LOADING='slow';drawWorks()}},10000);
+ ASSETP=use('assets').then(a=>{ASSETS=a;if(a&&MODE==='db')upThumbs();return a});
+ use('sample').then(async sa=>{if(sa){const l=await sa.limits();if(l&&l.images)SAMPLE=sa}}).catch(()=>{});
+ const [db,user]=await Promise.all([use('db'),use('user')]);
  const uid=user?await user.id().catch(()=>null):null;
- if(!db||!uid){drawCollection();return}
+ if(!db||!uid){LOADING=false;drawCollection();return}
  DB=db;UID=uid;COL=db.collection('data/users/'+uid);PEND=store.get('pend:'+uid,{});syncPrf();syncQuiz();
  navigator.storage?.persist?.().catch(()=>{});
  /* Sans droit d’écriture, on n’essaie même pas : la liste de l’appareil fait foi */
@@ -1177,7 +1181,7 @@ function toast(k,html){const t=$('toast');t.innerHTML=(k?medal(k,true):'')+`<div
  COL.onSnapshot(async snap=>{
   if(LOCKED)return;
   if(snap.metadata.fromCache&&snap.empty)return;
-  clearTimeout(timer);MODE='db';
+  clearTimeout(timer);MODE='db';LOADING=false;
   const got=snap.docs.map(d=>d.data()).filter(c=>c&&Array.isArray(c.f)),ids=new Set(got.map(c=>c.id)),local=store.get('caps',[]).filter(c=>!ids.has(c.id));
   CAPS=withPend(got.concat(local));
   if(!snap.metadata.fromCache&&!migrated){migrated=true;
@@ -1188,7 +1192,7 @@ function toast(k,html){const t=$('toast');t.innerHTML=(k?medal(k,true):'')+`<div
    store.set('caps',[]);
   }
   drawAll();if(migrated){upThumbs();if(!first){first=true;flushPend()}}
- },e=>{clearTimeout(timer);MODE='local';loadLocal();drawAll()});
+ },e=>{clearTimeout(timer);LOADING=false;MODE='local';loadLocal();drawAll()});
 })();
 
 /* Capture : photo, identification, enregistrement */
